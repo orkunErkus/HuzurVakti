@@ -408,18 +408,15 @@
                 let next = this.todayTimes.find(p => p.status === 'next' || p.status === 'current');
 
                 if (!next) {
-                    const tomorrow = this.allPrayerData.find(d => {
-                        if (!d.date) return false;
-                        const dDate = new Date(d.date);
-                        const tDate = new Date(now);
-                        tDate.setDate(tDate.getDate() + 1);
-                        return d.date.substring(0, 10) === tDate.getFullYear() + '-' +
-                            String(tDate.getMonth() + 1).padStart(2, '0') + '-' +
-                            String(tDate.getDate()).padStart(2, '0');
-                    });
-                    if (tomorrow && tomorrow.fajr) {
-                        const [h, m] = tomorrow.fajr.split(':').map(Number);
-                        next = { name: 'Yarın İmsak', time: tomorrow.fajr, status: 'next', totalMinutes: h * 60 + m };
+                    const tomorrow = new Date(now);
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    const tomorrowStr = tomorrow.getFullYear() + '-' +
+                        String(tomorrow.getMonth() + 1).padStart(2, '0') + '-' +
+                        String(tomorrow.getDate()).padStart(2, '0');
+                    const tomorrowData = this.allPrayerData.find(d => d.date && d.date.substring(0, 10) === tomorrowStr);
+                    if (tomorrowData && tomorrowData.fajr) {
+                        const [h, m] = tomorrowData.fajr.split(':').map(Number);
+                        next = { name: 'İmsak', time: tomorrowData.fajr, status: 'next', totalMinutes: h * 60 + m, isTomorrow: true };
                     }
                 }
 
@@ -442,7 +439,7 @@
                     const targetMinutes = this.nextPrayer.totalMinutes;
 
                     let remaining;
-                    if (this.nextPrayer.name === 'Yarın İmsak') {
+                    if (this.nextPrayer.isTomorrow) {
                         remaining = (24 * 60 - currentTotalMinutes) + targetMinutes;
                     } else {
                         remaining = targetMinutes - currentTotalMinutes;
@@ -456,9 +453,9 @@
                     this.countdownMinutes = remaining.toString();
 
                     let prevMinutes;
-                    if (this.nextPrayer.name === 'Yarın İmsak') {
+                    if (this.nextPrayer.isTomorrow) {
                         const lastPrayer = [...this.todayTimes].reverse().find(p => p.totalMinutes < 9999);
-                        prevMinutes = lastPrayer ? lastPrayer.totalMinutes : currentTotalMinutes;
+                        prevMinutes = lastPrayer ? lastPrayer.totalMinutes : 0;
                         const totalSpan = (24 * 60 - prevMinutes) + targetMinutes;
                         const elapsed = totalSpan - remaining;
                         this.countdownProgress = Math.min(Math.max((elapsed / totalSpan) * 100, 0), 100);

@@ -1,0 +1,33 @@
+# Dependencies
+/vendor/
+composer.lock
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+storage/logs/*.log
+storage/cache/*
+
+# Uploads
+storage/uploads/*
+
+# Installer
+public/install.php
+
+# Test
+.phpunit.result.cache
+.phpunit.result.xml

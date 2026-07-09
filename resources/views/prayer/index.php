@@ -3,12 +3,18 @@
     <!-- Header -->
     <header class="bg-gradient-to-r from-emerald-700 to-emerald-900 text-white p-4 sticky top-0 z-50 shadow-lg">
         <div class="max-w-4xl mx-auto">
-            <h1 class="text-xl font-bold flex items-center gap-2">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-                Namaz Vakitleri
-            </h1>
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    Namaz Vakitleri
+                </h1>
+                <div class="text-right">
+                    <div class="text-lg font-bold font-mono" x-text="liveTime">--:--:--</div>
+                    <div class="text-emerald-200 text-xs" x-text="todayDate"></div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -31,8 +37,9 @@
                         class="absolute z-10 w-full bg-white border border-gray-200 rounded-xl mt-1 max-h-48 overflow-y-auto shadow-lg">
                         <template x-for="city in filteredCities" :key="city.id">
                             <div @click="selectCity(city)"
-                                class="px-4 py-2 hover:bg-emerald-50 cursor-pointer border-b border-gray-100 last:border-0"
-                                x-text="city.name">
+                                class="px-4 py-2 hover:bg-emerald-50 cursor-pointer border-b border-gray-100 last:border-0">
+                                <span class="font-medium" x-text="city.city"></span>
+                                <span class="text-sm text-gray-500 ml-1" x-text="'/ ' + city.region"></span>
                             </div>
                         </template>
                     </div>
@@ -267,6 +274,15 @@
     </main>
 
     <script>
+        const PRAYER_ICONS = {
+            imsak: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
+            gunes: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+            ogle: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+            ikindi: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+            aksam: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
+            yatsi: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>'
+        };
+
         function prayerTimes() {
             return {
                 searchQuery: '',
@@ -274,6 +290,7 @@
                 selectedCity: null,
                 calcMethod: 'diyanet',
                 viewMode: 'weekly',
+                liveTime: new Date().toLocaleTimeString('tr-TR'),
                 todayDate: new Date().toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
                 todayTimes: [],
                 nextPrayer: null,
@@ -283,130 +300,172 @@
                 currentMonth: new Date().getMonth(),
                 calendarDays: [],
                 filteredCities: [],
-                cities: [
-                    { id: 1, name: 'Adana' }, { id: 2, name: 'Adıyaman' }, { id: 3, name: 'Afyonkarahisar' },
-                    { id: 4, name: 'Ağrı' }, { id: 5, name: 'Amasya' }, { id: 6, name: 'Ankara' },
-                    { id: 7, name: 'Antalya' }, { id: 8, name: 'Artvin' }, { id: 9, name: 'Aydın' },
-                    { id: 10, name: 'Balıkesir' }, { id: 11, name: 'Bilecik' }, { id: 12, name: 'Bingöl' },
-                    { id: 13, name: 'Bitlis' }, { id: 14, name: 'Bolu' }, { id: 15, name: 'Burdur' },
-                    { id: 16, name: 'Bursa' }, { id: 17, name: 'Çanakkale' }, { id: 18, name: 'Çankırı' },
-                    { id: 19, name: 'Çorum' }, { id: 20, name: 'Denizli' }, { id: 21, name: 'Diyarbakır' },
-                    { id: 22, name: 'Edirne' }, { id: 23, name: 'Elazığ' }, { id: 24, name: 'Erzincan' },
-                    { id: 25, name: 'Erzurum' }, { id: 26, name: 'Eskişehir' }, { id: 27, name: 'Gaziantep' },
-                    { id: 28, name: 'Giresun' }, { id: 29, name: 'Gümüşhane' }, { id: 30, name: 'Hakkari' },
-                    { id: 31, name: 'Hatay' }, { id: 32, name: 'Isparta' }, { id: 33, name: 'Mersin' },
-                    { id: 34, name: 'İstanbul' }, { id: 35, name: 'İzmir' }, { id: 36, name: 'Kars' },
-                    { id: 37, name: 'Kastamonu' }, { id: 38, name: 'Kayseri' }, { id: 39, name: 'Kırklareli' },
-                    { id: 40, name: 'Kırşehir' }, { id: 41, name: 'Kocaeli' }, { id: 42, name: 'Konya' },
-                    { id: 43, name: 'Kütahya' }, { id: 44, name: 'Malatya' }, { id: 45, name: 'Manisa' },
-                    { id: 46, name: 'Kahramanmaraş' }, { id: 47, name: 'Mardin' }, { id: 48, name: 'Muğla' },
-                    { id: 49, name: 'Muş' }, { id: 50, name: 'Nevşehir' }, { id: 51, name: 'Niğde' },
-                    { id: 52, name: 'Ordu' }, { id: 53, name: 'Rize' }, { id: 54, name: 'Sakarya' },
-                    { id: 55, name: 'Samsun' }, { id: 56, name: 'Siirt' }, { id: 57, name: 'Sinop' },
-                    { id: 58, name: 'Sivas' }, { id: 59, name: 'Tekirdağ' }, { id: 60, name: 'Tokat' },
-                    { id: 61, name: 'Trabzon' }, { id: 62, name: 'Tunceli' }, { id: 63, name: 'Şanlıurfa' },
-                    { id: 64, name: 'Uşak' }, { id: 65, name: 'Van' }, { id: 66, name: 'Yozgat' },
-                    { id: 67, name: 'Zonguldak' }, { id: 68, name: 'Aksaray' }, { id: 69, name: 'Bayburt' },
-                    { id: 70, name: 'Karaman' }, { id: 71, name: 'Kırıkkale' }, { id: 72, name: 'Batman' },
-                    { id: 73, name: 'Şırnak' }, { id: 74, name: 'Bartın' }, { id: 75, name: 'Ardahan' },
-                    { id: 76, name: 'Iğdır' }, { id: 77, name: 'Yalova' }, { id: 78, name: 'Karabük' },
-                    { id: 79, name: 'Kilis' }, { id: 80, name: 'Osmaniye' }, { id: 81, name: 'Düzce' }
-                ],
-                notificationPrayers: [
-                    { name: 'İmsak', time: '04:32', enabled: true, minutesBefore: '10' },
-                    { name: 'Güneş', time: '06:02', enabled: true, minutesBefore: '0' },
-                    { name: 'Öğle', time: '12:58', enabled: true, minutesBefore: '5' },
-                    { name: 'İkindi', time: '16:48', enabled: true, minutesBefore: '5' },
-                    { name: 'Akşam', time: '20:01', enabled: true, minutesBefore: '0' },
-                    { name: 'Yatsı', time: '21:24', enabled: true, minutesBefore: '10' }
-                ],
+                allPrayerData: [],
+                loading: false,
+                searchTimeout: null,
 
                 init() {
-                    this.fetchPrayerTimes();
-                    this.generateCalendar();
-                    this.calculateWeeklyTimes();
+                    this.updateClock();
+                    setInterval(() => this.updateClock(), 1000);
+                    const saved = localStorage.getItem('diyanet_location');
+                    if (saved) {
+                        const loc = JSON.parse(saved);
+                        this.selectedCity = loc;
+                        this.searchQuery = loc.city + (loc.region !== loc.city ? ' / ' + loc.region : '');
+                        this.fetchPrayerTimes();
+                    }
+                },
+
+                updateClock() {
+                    const now = new Date();
+                    this.liveTime = now.toLocaleTimeString('tr-TR');
+                    this.todayDate = now.toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
                 },
 
                 filterCities() {
-                    if (this.searchQuery.length > 0) {
-                        this.filteredCities = this.cities.filter(c =>
-                            c.name.toLowerCase().includes(this.searchQuery.toLowerCase())
-                        );
-                        this.showCityList = true;
-                    } else {
+                    clearTimeout(this.searchTimeout);
+                    if (this.searchQuery.length < 2) {
+                        this.filteredCities = [];
                         this.showCityList = false;
+                        return;
                     }
+                    this.searchTimeout = setTimeout(() => {
+                        fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(this.searchQuery))
+                            .then(r => r.json())
+                            .then(data => {
+                                this.filteredCities = (data.data || []).map(c => ({
+                                    id: c.id,
+                                    country: c.country,
+                                    city: c.city,
+                                    region: c.region,
+                                    name: c.city + ' / ' + c.region
+                                }));
+                                this.showCityList = this.filteredCities.length > 0;
+                            })
+                            .catch(() => {
+                                this.filteredCities = [];
+                                this.showCityList = false;
+                            });
+                    }, 300);
                 },
 
                 selectCity(city) {
                     this.selectedCity = city;
                     this.searchQuery = city.name;
                     this.showCityList = false;
+                    localStorage.setItem('diyanet_location', JSON.stringify(city));
                     this.fetchPrayerTimes();
                 },
 
                 getGPSLocation() {
-                    if (navigator.geolocation) {
-                        navigator.geolocation.getCurrentPosition(
-                            (position) => {
-                                alert('Konumunuz alındı: ' + position.coords.latitude + ', ' + position.coords.longitude);
-                            },
-                            () => {
-                                alert('Konum alınamadı. Lütfen konum iznini kontrol edin.');
-                            }
-                        );
+                    if (!navigator.geolocation) {
+                        alert('Konum desteği bulunamadı.');
+                        return;
                     }
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                            const lat = pos.coords.latitude;
+                            const lon = pos.coords.longitude;
+                            fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(lat + ',' + lon))
+                                .then(r => r.json())
+                                .then(data => {
+                                    if (data.data && data.data.length > 0) {
+                                        this.selectCity(data.data[0]);
+                                    }
+                                })
+                                .catch(() => alert('Konum aranamadı.'));
+                        },
+                        () => alert('Konum izni reddedildi.')
+                    );
                 },
 
                 fetchPrayerTimes() {
-                    const times = ['04:32', '06:02', '12:58', '16:48', '20:01', '21:24'];
-                    const names = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
-                    const icons = [
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
-                        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>'
+                    if (!this.selectedCity) return;
+                    this.loading = true;
+
+                    fetch('/api/v1/diyanet/prayertimes?location_id=' + this.selectedCity.id)
+                        .then(r => r.json())
+                        .then(data => {
+                            this.allPrayerData = data.data || [];
+                            this.processTodayTimes();
+                            this.calculateWeeklyTimes();
+                            this.loading = false;
+                        })
+                        .catch(() => {
+                            this.loading = false;
+                            alert('Namaz vakitleri alınamadı.');
+                        });
+                },
+
+                processTodayTimes() {
+                    const today = new Date().toISOString().split('T')[0];
+                    const todayData = this.allPrayerData.find(d => d.date.startsWith(today));
+
+                    if (!todayData) {
+                        this.todayTimes = [];
+                        return;
+                    }
+
+                    const prayerMap = [
+                        { key: 'fajr', name: 'İmsak', icon: 'imsak' },
+                        { key: 'sun', name: 'Güneş', icon: 'gunes' },
+                        { key: 'dhuhr', name: 'Öğle', icon: 'ogle' },
+                        { key: 'asr', name: 'İkindi', icon: 'ikindi' },
+                        { key: 'maghrib', name: 'Akşam', icon: 'aksam' },
+                        { key: 'isha', name: 'Yatsı', icon: 'yatsi' }
                     ];
 
                     const now = new Date();
                     const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-                    this.todayTimes = times.map((time, i) => {
+                    this.todayTimes = prayerMap.map(p => {
+                        const time = todayData[p.key];
                         const [h, m] = time.split(':').map(Number);
                         const prayerMinutes = h * 60 + m;
                         let status = 'future';
                         if (prayerMinutes < currentMinutes) status = 'past';
                         else if (prayerMinutes === currentMinutes) status = 'current';
-                        return { name: names[i], time, status: status, icon: icons[i] };
+                        return { name: p.name, time, status, icon: PRAYER_ICONS[p.icon] };
                     });
 
-                    const futurePrayers = this.todayTimes.filter(p => p.status === 'future' || p.status === 'current');
-                    this.nextPrayer = futurePrayers.length > 0 ? futurePrayers.find(p => p.status === 'future') || futurePrayers[0] : null;
+                    const futurePrayers = this.todayTimes.filter(p => p.status !== 'past');
+                    this.nextPrayer = futurePrayers.length > 0 ? futurePrayers[0] : null;
                 },
 
                 calculateWeeklyTimes() {
-                    const days = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
-                    const times = ['04:32', '06:02', '12:58', '16:48', '20:01', '21:24'];
+                    const dayNames = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+                    const prayerKeys = ['fajr', 'sun', 'dhuhr', 'asr', 'maghrib', 'isha'];
+                    const prayerTR = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
                     const today = new Date();
 
-                    this.weeklyTimes = days.map((day, i) => {
+                    this.weeklyTimes = [];
+                    for (let i = 0; i < 7; i++) {
                         const date = new Date(today);
                         date.setDate(today.getDate() + i);
-                        return {
-                            dayName: day,
+                        const dateStr = date.toISOString().split('T')[0];
+                        const dayData = this.allPrayerData.find(d => d.date.startsWith(dateStr));
+
+                        const times = {};
+                        if (dayData) {
+                            prayerKeys.forEach((key, j) => { times[prayerTR[j]] = dayData[key]; });
+                        }
+
+                        this.weeklyTimes.push({
+                            dayName: dayNames[date.getDay()],
                             date: date.getDate() + '/' + (date.getMonth() + 1),
                             isToday: i === 0,
-                            imsak: times[0], gunes: times[1], ogle: times[2],
-                            ikindi: times[3], aksam: times[4], yatsi: times[5]
-                        };
-                    });
+                            imsak: times.imsak || '--:--',
+                            gunes: times.gunes || '--:--',
+                            ogle: times.ogle || '--:--',
+                            ikindi: times.ikindi || '--:--',
+                            aksam: times.aksam || '--:--',
+                            yatsi: times.yatsi || '--:--'
+                        });
+                    }
                 },
 
                 generateCalendar() {
-                    const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-                        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+                    const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
                     this.monthName = months[this.currentMonth];
 
                     const firstDay = new Date(this.year, this.currentMonth, 1).getDay();

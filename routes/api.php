@@ -13,6 +13,7 @@ use App\Controllers\Api\FavoriteApiController;
 use App\Controllers\Api\NotificationApiController;
 use App\Controllers\Api\SearchApiController;
 use App\Controllers\Api\QiblaApiController;
+use App\Controllers\Api\DiyanetApiController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\UserController;
 use App\Controllers\Admin\ContentController;
@@ -97,6 +98,10 @@ $router->group('/api/v1', function ($router) {
 
     // Qibla
     $router->get('/qibla', [QiblaApiController::class, 'calculate']);
+
+    // Diyanet Prayer Times
+    $router->get('/diyanet/search', [DiyanetApiController::class, 'search']);
+    $router->get('/diyanet/prayertimes', [DiyanetApiController::class, 'prayerTimes']);
 
     // Admin
     $router->group('/admin', function ($router) {

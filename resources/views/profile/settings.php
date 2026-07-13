@@ -3,21 +3,16 @@
  * Profil Ayarları Sayfası
  * @var array $user
  * @var array $settings
- * @var array $cities
- * @var array $calculationMethods
- * @var array $adhanSounds
  */
+$hideNav = true;
 ?>
 
-<?php $__env->startSection('title', 'Ayarlar'); ?>
-
-<?php $__env->startSection('content'); ?>
 <div class="min-h-screen bg-gray-50 dark:bg-gray-900 pb-24" x-data="settingsApp()" x-init="init()">
 
     <!-- Header -->
     <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-4 sticky top-0 z-30">
         <div class="max-w-lg mx-auto flex items-center gap-3">
-            <a href="<?php echo e(route('profile.index')); ?>" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-xl flex items-center justify-center">
+            <a href="/profil" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-xl flex items-center justify-center">
                 <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
@@ -172,7 +167,7 @@
                         </div>
                         <div>
                             <span class="font-medium text-gray-800 dark:text-white text-sm block">Dua Bildirimleri</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400 "Güzel dua ve mesajlar</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Güzel dua ve mesajlar</span>
                         </div>
                     </div>
                     <button
@@ -220,35 +215,6 @@
             <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Namaz Ayarları</h2>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 space-y-4">
 
-                <!-- Şehir Seçimi -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Şehir</label>
-                    <select
-                        x-model="settings.city"
-                        @change="loadDistricts()"
-                        class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
-                    >
-                        <option value="">Şehir seçin</option>
-                        <?php foreach($cities ?? [] as $city): ?>
-                            <option value="<?php echo e($city['id']); ?>"><?php echo e($city['name']); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
-                <!-- İlçe Seçimi -->
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">İlçe</label>
-                    <select
-                        x-model="settings.district"
-                        class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
-                    >
-                        <option value="">İlçe seçin</option>
-                        <template x-for="district in districts" :key="district.id">
-                            <option :value="district.id" x-text="district.name"></option>
-                        </template>
-                    </select>
-                </div>
-
                 <!-- Hesaplama Yöntemi -->
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Hesaplama Yöntemi</label>
@@ -270,7 +236,7 @@
                     <div class="space-y-2">
                         <template x-for="sound in adhanSounds" :key="sound.id">
                             <button
-                                @click="settings.adhan_sound = sound.id; playSound(sound.id)"
+                                @click="settings.adhan_sound = sound.id"
                                 class="w-full flex items-center justify-between p-3 rounded-xl transition-colors"
                                 :class="settings.adhan_sound === sound.id ? 'bg-emerald-100 dark:bg-emerald-900/30 border-2 border-emerald-500' : 'bg-gray-100 dark:bg-gray-700 border-2 border-transparent'"
                             >
@@ -343,40 +309,37 @@
     </div>
 
 </div>
-<?php $__env->stopSection(); ?>
 
-<?php $__env->startSection('scripts'); ?>
 <script>
 function settingsApp() {
     return {
         saving: false,
-        districts: [],
         languages: [
-            { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-            { code: 'en', name: 'English', flag: '🇬🇧' },
-            { code: 'ar', name: 'العربية', flag: '🇸🇦' }
+            { code: 'tr', name: 'Türkçe', flag: '\u{1F1F9}\u{1F1F7}' },
+            { code: 'en', name: 'English', flag: '\u{1F1EC}\u{1F1E7}' },
+            { code: 'ar', name: '\u{0627}\u{0644}\u{0639}\u{0631}\u{0628}\u{064A}\u{0629}', flag: '\u{1F1F8}\u{1F1E6}' }
         ],
         adhanSounds: [
-            { id: 'marmara', name: 'Marmara İlahileri' },
+            { id: 'marmara', name: 'Marmara \u{0130}lahileri' },
             { id: 'surrevver', name: 'Surevver' },
-            { id: 'mekke', name: 'Mekke Ezanı' },
-            { id: 'medine', name: 'Medine Ezanı' },
+            { id: 'mekke', name: 'Mekke Ezan\u{0131}' },
+            { id: 'medine', name: 'Medine Ezan\u{0131}' },
             { id: 'standard', name: 'Standart' }
         ],
         settings: {
-            theme: '<?php echo e($settings["theme"] ?? "light"); ?>',
-            language: '<?php echo e($settings["language"] ?? "tr"); ?>',
-            font_size: <?php echo e($settings["font_size"] ?? 16); ?>,
-            city: '<?php echo e($settings["city"] ?? ""); ?>',
-            district: '<?php echo e($settings["district"] ?? ""); ?>',
-            calculation_method: '<?php echo e($settings["calculation_method"] ?? "diyanet"); ?>',
-            adhan_sound: '<?php echo e($settings["adhan_sound"] ?? "marmara"); ?>',
-            vibration: <?php echo e(($settings["vibration"] ?? true) ? 'true' : 'false'); ?>,
+            theme: <?php echo json_encode($settings['theme'] ?? 'light'); ?>,
+            language: <?php echo json_encode($settings['language'] ?? 'tr'); ?>,
+            font_size: <?php echo (int)($settings['font_size'] ?? 16); ?>,
+            city: <?php echo json_encode($settings['city'] ?? ''); ?>,
+            district: <?php echo json_encode($settings['district'] ?? ''); ?>,
+            calculation_method: <?php echo json_encode($settings['calculation_method'] ?? 'diyanet'); ?>,
+            adhan_sound: <?php echo json_encode($settings['adhan_sound'] ?? 'marmara'); ?>,
+            vibration: <?php echo ($settings['vibration'] ?? 1) ? 'true' : 'false'; ?>,
             notifications: {
-                prayer: <?php echo e(($settings["notifications"]["prayer"] ?? true) ? 'true' : 'false'); ?>,
-                hatim: <?php echo e(($settings["notifications"]["hatim"] ?? true) ? 'true' : 'false'); ?>,
-                dua: <?php echo e(($settings["notifications"]["dua"] ?? true) ? 'true' : 'false'); ?>,
-                hadith: <?php echo e(($settings["notifications"]["hadith"] ?? true) ? 'true' : 'false'); ?>
+                prayer: <?php echo ($settings['notification_fajr'] ?? 1) ? 'true' : 'false'; ?>,
+                hatim: <?php echo ($settings['notification_khatim'] ?? 1) ? 'true' : 'false'; ?>,
+                dua: <?php echo ($settings['notification_daily_verse'] ?? 1) ? 'true' : 'false'; ?>,
+                hadith: <?php echo ($settings['notification_daily_hadith'] ?? 1) ? 'true' : 'false'; ?>
             }
         },
         init() {
@@ -390,35 +353,17 @@ function settingsApp() {
         },
         getFontSizeLabel() {
             const size = parseInt(this.settings.font_size);
-            if (size <= 14) return 'Küçük';
+            if (size <= 14) return 'K\u{00FC}\u{00E7}\u{00FC}k';
             if (size <= 18) return 'Orta';
-            if (size <= 22) return 'Büyük';
-            return 'Çok Büyük';
-        },
-        loadDistricts() {
-            if (!this.settings.city) {
-                this.districts = [];
-                return;
-            }
-            // API call to load districts
-            fetch(`/api/districts/${this.settings.city}`)
-                .then(res => res.json())
-                .then(data => {
-                    this.districts = data.districts || [];
-                });
-        },
-        playSound(soundId) {
-            // Play adhan sound preview
-            const audio = new Audio(`/sounds/adhan/${soundId}.mp3`);
-            audio.play().catch(() => {});
+            if (size <= 22) return 'B\u{00FC}\u{00FC}k';
+            return '\u{00C7}ok B\u{00FC}\u{00FC}k';
         },
         saveSettings() {
             this.saving = true;
-            fetch('/api/profile/settings', {
-                method: 'POST',
+            fetch('/api/v1/profile', {
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 },
                 body: JSON.stringify(this.settings)
             })
@@ -426,7 +371,6 @@ function settingsApp() {
             .then(data => {
                 this.saving = false;
                 if (data.success) {
-                    // Show success toast
                     alert('Ayarlar kaydedildi!');
                 }
             })
@@ -437,6 +381,3 @@ function settingsApp() {
     };
 }
 </script>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.app', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

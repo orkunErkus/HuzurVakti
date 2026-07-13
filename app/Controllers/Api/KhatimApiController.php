@@ -27,20 +27,23 @@ class KhatimApiController extends Controller
         }
 
         $db = Database::getInstance();
+        $now = date('Y-m-d H:i:s');
         $khatimId = $db->insert('khatims', [
             'user_id' => $userId,
             'title' => $input['title'],
-            'description' => $input['description'] ?? null,
-            'total_pages' => 604,
-            'completed_pages' => 0,
+            'start_date' => date('Y-m-d'),
+            'target_juz' => 30,
+            'completed_juz' => 0,
             'status' => 'active',
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
 
         $this->success([
             'khatim_id' => $khatimId,
             'title' => $input['title'],
-            'total_pages' => 604,
-            'completed_pages' => 0,
+            'target_juz' => 30,
+            'completed_juz' => 0,
             'status' => 'active',
         ], 'Khatim oluşturuldu.', 201);
     }
@@ -113,7 +116,7 @@ class KhatimApiController extends Controller
 
         $errors = $this->validate($input, [
             'khatim_id' => 'required|numeric',
-            'page_number' => 'required|numeric',
+            'juz_number' => 'required|numeric',
         ]);
 
         if (!empty($errors)) {
@@ -132,38 +135,43 @@ class KhatimApiController extends Controller
             return;
         }
 
-        $pageNumber = (int) $input['page_number'];
-        if ($pageNumber < 1 || $pageNumber > (int) $khatim['total_pages']) {
-            $this->error('Geçersiz sayfa numarası.', [], 422);
+        $juzNumber = (int) $input['juz_number'];
+        if ($juzNumber < 1 || $juzNumber > 30) {
+            $this->error('Geçersiz cüz numarası.', [], 422);
             return;
         }
 
         $existingProgress = $db->fetch(
-            "SELECT id FROM khatim_progress WHERE khatim_id = ? AND page_number = ?",
-            [$input['khatim_id'], $pageNumber]
+            "SELECT id FROM khatim_progress WHERE khatim_id = ? AND juz_number = ?",
+            [$input['khatim_id'], $juzNumber]
         );
 
         if ($existingProgress) {
             $db->delete('khatim_progress', 'id = ?', [$existingProgress['id']]);
-            $newCompleted = max(0, (int) $khatim['completed_pages'] - 1);
+            $newCompleted = max(0, (int) $khatim['completed_juz'] - 1);
         } else {
             $db->insert('khatim_progress', [
                 'khatim_id' => $input['khatim_id'],
-                'page_number' => $pageNumber,
+                'juz_number' => $juzNumber,
+                'completed_at' => date('Y-m-d H:i:s'),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ]);
-            $newCompleted = (int) $khatim['completed_pages'] + 1;
+            $newCompleted = (int) $khatim['completed_juz'] + 1;
         }
 
-        $status = $newCompleted >= (int) $khatim['total_pages'] ? 'completed' : 'active';
+        $targetJuz = (int) ($khatim['target_juz'] ?? 30);
+        $status = $newCompleted >= $targetJuz ? 'completed' : 'active';
         $db->update('khatims', [
-            'completed_pages' => $newCompleted,
+            'completed_juz' => $newCompleted,
             'status' => $status,
+            'updated_at' => date('Y-m-d H:i:s'),
         ], 'id = ?', [$input['khatim_id']]);
 
         $this->success([
             'khatim_id' => (int) $input['khatim_id'],
-            'completed_pages' => $newCompleted,
-            'total_pages' => (int) $khatim['total_pages'],
+            'completed_juz' => $newCompleted,
+            'target_juz' => $targetJuz,
             'status' => $status,
         ], 'İlerleme güncellendi.');
     }

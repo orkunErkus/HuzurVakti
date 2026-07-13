@@ -3,13 +3,26 @@
 if (!function_exists('env')) {
     function env(string $key, mixed $default = null): mixed
     {
+        // 1. $_ENV'den kontrol et
         $value = $_ENV[$key] ?? null;
-        if ($value === null) {
-            $value = getenv($key);
+
+        // 2. $_SERVER'den kontrol et (bazı hostingler buraya koyar)
+        if ($value === null || $value === '') {
+            $value = $_SERVER[$key] ?? null;
         }
-        if ($value === false || $value === null) {
+
+        // 3. getenv() ile kontrol et (Hostinger ve genel PHP ortam değişkenleri)
+        if ($value === null || $value === '') {
+            $envValue = getenv($key);
+            if ($envValue !== false) {
+                $value = $envValue;
+            }
+        }
+
+        if ($value === false || $value === null || $value === '') {
             return $default;
         }
+
         return $value;
     }
 }

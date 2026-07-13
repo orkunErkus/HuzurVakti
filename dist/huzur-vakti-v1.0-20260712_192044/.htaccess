@@ -1,0 +1,40 @@
+RewriteEngine On
+
+# Ana dizine erişim
+RewriteRule ^$ public/ [L]
+
+# Public dizinine yönlendirme
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_URI} !^/vendor/
+RewriteCond %{REQUEST_URI} !^/config/
+RewriteCond %{REQUEST_URI} !^/app/
+RewriteCond %{REQUEST_URI} !^/database/
+RewriteCond %{REQUEST_URI} !^/storage/
+RewriteCond %{REQUEST_URI} !^/tests/
+RewriteCond %{REQUEST_URI} !^/install\.php$
+RewriteCond %{REQUEST_URI} !^/composer\.(json|lock)$
+RewriteCond %{REQUEST_URI} !^\.env
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Public dizinindeki dosya ve dizinleri koru
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.php [L,QSA]
+
+# Güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Gizli dosyaları engelle
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# .env dosyasını engelle
+<Files ".env">
+    Require all denied
+</Files>

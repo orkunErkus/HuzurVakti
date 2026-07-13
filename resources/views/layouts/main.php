@@ -16,8 +16,11 @@
     <?php endif; ?>
 
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-32x32.png?v=2">
+    <link rel="apple-touch-icon" sizes="192x192" href="/images/icons/icon-192x192.png?v=2">
+    <link rel="apple-touch-icon" sizes="512x512" href="/images/icons/icon-512x512.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,7 +52,7 @@
 
     <link rel="stylesheet" href="/css/app.css">
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>[x-cloak] { display: none !important; }</style>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="/js/app.js"></script>
 </head>
@@ -60,6 +63,8 @@
     </div>
 
     <!-- Bottom Navigation Bar -->
+    <?php $hideNav = isset($hideBottomNav) && $hideBottomNav; ?>
+    <?php if (!$hideNav): ?>
     <nav x-data="{ active: '<?php echo e($activeTab ?? 'home'); ?>' }" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 shadow-lg">
         <div class="max-w-lg mx-auto flex items-center justify-around py-2 px-1">
 
@@ -115,6 +120,7 @@
 
         </div>
     </nav>
+    <?php endif; ?>
 
     <script>
         if ('serviceWorker' in navigator) {

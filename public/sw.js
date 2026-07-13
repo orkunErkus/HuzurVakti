@@ -3,7 +3,7 @@
  * PWA desteği için offline önbellek ve bildirim yönetimi
  */
 
-const CACHE_NAME = 'huzur-vakti-v1';
+const CACHE_NAME = 'huzur-vakti-v2';
 
 // Önbelleğe alınacak temel varlıklar
 const ASSETS_TO_CACHE = [
@@ -19,7 +19,13 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         console.log('[SW] Varlıklar önbelleğe alınıyor');
-        return cache.addAll(ASSETS_TO_CACHE);
+        return Promise.allSettled(
+          ASSETS_TO_CACHE.map((url) =>
+            cache.add(url).catch((err) => {
+              console.warn('[SW] Önbellek alınamadı:', url, err);
+            })
+          )
+        );
       })
       .then(() => self.skipWaiting())
   );

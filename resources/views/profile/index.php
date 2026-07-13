@@ -3,12 +3,12 @@
  * Profil Sayfası
  * @var array $user
  * @var array $settings
+ * @var array $stats
+ * @var array $recentActivity
  */
+$hideNav = true;
 ?>
 
-<?php $__env->startSection('title', 'Profil'); ?>
-
-<?php $__env->startSection('content'); ?>
 <div class="min-h-screen bg-gray-50 dark:bg-gray-900 pb-20" x-data="profileApp()">
 
     <!-- Header -->
@@ -18,13 +18,13 @@
                 <?php if(!empty($user['avatar'])): ?>
                     <img
                         src="<?php echo e($user['avatar']); ?>"
-                        alt="<?php echo e($user['name']); ?>"
+                        alt="<?php echo e($user['full_name']); ?>"
                         class="w-20 h-20 rounded-full object-cover border-4 border-white/20"
                     />
                 <?php else: ?>
                     <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center border-4 border-white/20">
                         <span class="text-3xl font-bold">
-                            <?php echo e(mb_substr($user['name'] ?? 'K', 0, 1)); ?>
+                            <?php echo e(mb_substr($user['full_name'] ?? 'K', 0, 1)); ?>
                         </span>
                     </div>
                 <?php endif; ?>
@@ -35,7 +35,7 @@
                     </svg>
                 </button>
             </div>
-            <h1 class="text-xl font-bold"><?php echo e($user['name'] ?? 'Kullanıcı'); ?></h1>
+            <h1 class="text-xl font-bold"><?php echo e($user['full_name'] ?? 'Kullanıcı'); ?></h1>
             <p class="text-emerald-100 text-sm mt-1"><?php echo e($user['email'] ?? ''); ?></p>
         </div>
     </div>
@@ -46,7 +46,7 @@
         <div class="space-y-3">
 
             <!-- Profil Bilgileri -->
-            <a href="<?php echo e(route('profile.edit')); ?>"
+            <a href="/profil/duzenle"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@
             </a>
 
             <!-- Bildirimler -->
-            <a href="<?php echo e(route('profile.notifications')); ?>"
+            <a href="/profil/bildirimler"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@
                 <div class="flex-1 min-w-0">
                     <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Tema</h3>
                     <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
-                        <?php echo e($settings['theme'] == 'dark' ? 'Karanlık' : 'Açık'); ?>
+                        <?php echo e(($settings['theme'] ?? 'light') == 'dark' ? 'Karanlık' : 'Açık'); ?>
                     </p>
                 </div>
                 <button
@@ -141,7 +141,7 @@
             </div>
 
             <!-- Konum Ayarları -->
-            <a href="<?php echo e(route('profile.location')); ?>"
+            <a href="/profil/konum"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -159,7 +159,7 @@
             </a>
 
             <!-- Hesap Güvenliği -->
-            <a href="<?php echo e(route('profile.security')); ?>"
+            <a href="/profil/guvenlik"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -176,7 +176,7 @@
             </a>
 
             <!-- Gizlilik -->
-            <a href="<?php echo e(route('profile.privacy')); ?>"
+            <a href="/profil/gizlilik"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-teal-100 dark:bg-teal-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,7 +193,7 @@
             </a>
 
             <!-- Hakkında -->
-            <a href="<?php echo e(route('profile.about')); ?>"
+            <a href="/profil/hakkinda"
                class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
                 <div class="w-11 h-11 bg-gray-100 dark:bg-gray-700 rounded-xl flex items-center justify-center flex-shrink-0">
                     <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,8 +258,7 @@
                         İptal
                     </button>
                     <a
-                        href="<?php echo e(route('logout')); ?>"
-                        method="POST"
+                        href="/cikis"
                         class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold text-sm transition-colors text-center"
                     >
                         Çıkış Yap
@@ -270,9 +269,7 @@
     </div>
 
 </div>
-<?php $__env->stopSection(); ?>
 
-<?php $__env->startSection('scripts'); ?>
 <script>
 function profileApp() {
     return {
@@ -281,11 +278,7 @@ function profileApp() {
         toggleTheme() {
             this.isDark = !this.isDark;
             document.documentElement.classList.toggle('dark');
-            // Save to API
         }
     };
 }
 </script>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.app', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

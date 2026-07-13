@@ -10,7 +10,8 @@ class CsrfMiddleware
             return true;
         }
 
-        if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
+        $uri = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
+        if (str_starts_with($uri, '/api/')) {
             $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
             if (str_contains($contentType, 'application/json')) {
                 return true;

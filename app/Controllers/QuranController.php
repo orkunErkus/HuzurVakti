@@ -38,6 +38,20 @@ class QuranController extends Controller
                  LIMIT 1",
                 [$user['id']]
             );
+
+            $readStatusRows = $db->fetchAll(
+                "SELECT surah_id, COUNT(*) as read_count
+                 FROM quran_read_verses
+                 WHERE user_id = ?
+                 GROUP BY surah_id",
+                [$user['id']]
+            );
+            $readStatus = [];
+            foreach ($readStatusRows as $row) {
+                $readStatus[$row['surah_id']] = (int) $row['read_count'];
+            }
+        } else {
+            $readStatus = [];
         }
 
         $this->view('quran/index', [
@@ -45,6 +59,7 @@ class QuranController extends Controller
             'surahs' => $surahs,
             'bookmarks' => $bookmarks,
             'lastRead' => $lastRead,
+            'readStatus' => $readStatus,
         ]);
     }
 
@@ -69,6 +84,7 @@ class QuranController extends Controller
         );
 
         $user = $this->getAuthUser();
+        $readVerseNumbers = [];
         if ($user && !empty($verses)) {
             $firstVerse = $verses[0];
             $db->insert('quran_reading_history', [
@@ -80,6 +96,12 @@ class QuranController extends Controller
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
+
+            $readRows = $db->fetchAll(
+                "SELECT verse_number FROM quran_read_verses WHERE user_id = ? AND surah_id = ?",
+                [$user['id'], $surah['id']]
+            );
+            $readVerseNumbers = array_column($readRows, 'verse_number');
         }
 
         $prevSurah = $db->fetch(
@@ -98,6 +120,9 @@ class QuranController extends Controller
             'verses' => $verses,
             'prevSurah' => $prevSurah,
             'nextSurah' => $nextSurah,
+            'readVerses' => $readVerseNumbers,
+            'readCount' => count($readVerseNumbers),
+            'totalVerses' => count($verses),
         ]);
     }
 
@@ -137,6 +162,22 @@ class QuranController extends Controller
             $surahsInJuz[$surahId]['verses'][] = $verse;
         }
 
+        $readVerseNumbers = [];
+        $user = $this->getAuthUser();
+        if ($user) {
+            $verseIds = array_column($verses, 'surah_id');
+            if (!empty($verseIds)) {
+                $placeholders = implode(',', array_fill(0, count($verseIds), '?'));
+                $readRows = $db->fetchAll(
+                    "SELECT surah_id, verse_number FROM quran_read_verses WHERE user_id = ? AND surah_id IN ($placeholders)",
+                    array_merge([$user['id']], $verseIds)
+                );
+                foreach ($readRows as $row) {
+                    $readVerseNumbers[$row['surah_id'] . '-' . $row['verse_number']] = true;
+                }
+            }
+        }
+
         $this->view('quran/juz', [
             'title' => "Cuz {$juzNumber} - Kuran-ı Kerim",
             'juzNumber' => $juzNumber,
@@ -144,6 +185,7 @@ class QuranController extends Controller
             'surahsInJuz' => array_values($surahsInJuz),
             'prevJuz' => $juzNumber > 1 ? $juzNumber - 1 : null,
             'nextJuz' => $juzNumber < 30 ? $juzNumber + 1 : null,
+            'readVerses' => $readVerseNumbers,
         ]);
     }
 
@@ -167,6 +209,7 @@ class QuranController extends Controller
         );
 
         $user = $this->getAuthUser();
+        $readVerseNumbers = [];
         if ($user && !empty($verses)) {
             $firstVerse = $verses[0];
             $existing = $db->fetch(
@@ -184,6 +227,12 @@ class QuranController extends Controller
                     'updated_at' => now(),
                 ]);
             }
+
+            $readRows = $db->fetchAll(
+                "SELECT verse_number FROM quran_read_verses WHERE user_id = ? AND surah_id = ?",
+                [$user['id'], $firstVerse['surah_id']]
+            );
+            $readVerseNumbers = array_column($readRows, 'verse_number');
         }
 
         $this->view('quran/page', [
@@ -192,6 +241,7 @@ class QuranController extends Controller
             'verses' => $verses,
             'prevPage' => $pageNumber > 1 ? $pageNumber - 1 : null,
             'nextPage' => $pageNumber < 604 ? $pageNumber + 1 : null,
+            'readVerses' => $readVerseNumbers,
         ]);
     }
 }

@@ -1,0 +1,87 @@
+=====================================
+  HUZUR VAKTI v1.0 - DEPLOYMENT
+=====================================
+
+SERVER REQUIREMENTS:
+- PHP 8.2+ (with extensions: pdo_mysql, mbstring, json, curl, openssl)
+- MySQL 5.7+ or MariaDB 10.4+
+- Apache with mod_rewrite (or Nginx)
+- HTTPS recommended
+
+INSTALLATION STEPS:
+===================
+
+1. UPLOAD FILES
+   - Upload all files from this build folder to your server's web root
+   - Example: /var/www/html/ or public_html/
+
+2. CONFIGURE DATABASE
+   - Create MySQL database: huzur_vakti
+   - Import database schema:
+     mysql -u root -p huzur_vakti < database/install.php
+   - Or use the web installer: http://yourdomain.com/install
+
+3. CONFIGURE ENVIRONMENT
+   - Copy .env.example to .env
+   - Edit .env file with your settings:
+     * APP_URL=https://yourdomain.com
+     * APP_KEY=(generate new: php -r "echo 'base64:'.base64_encode(random_bytes(32));")
+     * DB_PASSWORD=your_database_password
+     * JWT_SECRET=(generate new random string)
+
+4. SET PERMISSIONS
+   - storage/ directory: chmod 775
+   - storage/logs/: chmod 777 (or 775 with proper ownership)
+   - storage/cache/: chmod 777
+   - storage/uploads/: chmod 775
+   - .env file: chmod 640
+
+5. CONFIGURE WEB SERVER
+
+   Apache (.htaccess already included):
+   - DocumentRoot should point to /public folder
+   - Enable mod_rewrite
+
+   Nginx config example:
+   --------------------
+   server {
+       listen 80;
+       server_name yourdomain.com;
+       root /var/www/public;
+       index index.php;
+
+       location / {
+           try_files  / /index.php?;
+       }
+
+       location ~ \.php$ {
+           fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+           fastcgi_param SCRIPT_FILENAME ;
+           include fastcgi_params;
+       }
+
+       location ~ /\.(env|git) {
+           deny all;
+       }
+   }
+   --------------------
+
+6. START APPLICATION
+   - Visit: http://yourdomain.com
+   - Register first user (will be admin)
+   - Login and start using!
+
+DEFAULT CREDENTIALS:
+- Register a new user on the website
+- First user can be promoted to admin via database:
+  UPDATE users SET role = 'admin' WHERE email = 'your@email.com';
+
+IMPORTANT NOTES:
+- Keep .env file secure and never commit to version control
+- Regular backups of database recommended
+- Clear storage/cache/ if you make changes
+- Check storage/logs/ for error logs if issues occur
+
+=====================================
+  Made with PHP 8.2 + MySQL + Tailwind
+=====================================

@@ -62,4 +62,16 @@ $router->get('/kible', [QiblaController::class, 'index']);
 
 // Profile
 $router->get('/profil', [ProfileController::class, 'index']);
+$router->get('/profil/duzenle', [ProfileController::class, 'edit']);
+$router->post('/profil/duzenle', [ProfileController::class, 'edit']);
+$router->get('/profil/bildirimler', [ProfileController::class, 'notifications']);
+$router->get('/profil/konum', [ProfileController::class, 'location']);
+$router->get('/profil/guvenlik', [ProfileController::class, 'security']);
+$router->get('/profil/gizlilik', [ProfileController::class, 'privacy']);
+$router->get('/profil/hakkinda', [ProfileController::class, 'about']);
+$router->get('/profil/gizlilik-politikasi', [ProfileController::class, 'privacyPolicy']);
+$router->get('/profil/kullanim-sartlari', [ProfileController::class, 'terms']);
+$router->get('/profil/geri-bildirim', [ProfileController::class, 'feedback']);
+$router->post('/profil/geri-bildirim', [ProfileController::class, 'feedback']);
 $router->get('/ayarlar', [ProfileController::class, 'settings']);
+$router->post('/ayarlar', [ProfileController::class, 'settings']);

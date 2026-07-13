@@ -14,6 +14,7 @@ use App\Controllers\Api\NotificationApiController;
 use App\Controllers\Api\SearchApiController;
 use App\Controllers\Api\QiblaApiController;
 use App\Controllers\Api\DiyanetApiController;
+use App\Controllers\Api\ReadApiController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\UserController;
 use App\Controllers\Admin\ContentController;
@@ -54,6 +55,12 @@ $router->group('/api/v1', function ($router) {
     $router->get('/quran/search', [QuranApiController::class, 'search']);
     $router->post('/quran/bookmark', [QuranApiController::class, 'addBookmark'], [AuthMiddleware::class]);
     $router->delete('/quran/bookmark', [QuranApiController::class, 'removeBookmark'], [AuthMiddleware::class]);
+
+    // Quran Read Status
+    $router->post('/quran/read', [ReadApiController::class, 'toggle'], [AuthMiddleware::class]);
+    $router->post('/quran/read-all', [ReadApiController::class, 'toggleAll'], [AuthMiddleware::class]);
+    $router->get('/quran/read-status', [ReadApiController::class, 'status'], [AuthMiddleware::class]);
+    $router->get('/quran/read-all-status', [ReadApiController::class, 'allStatus'], [AuthMiddleware::class]);
 
     // Hadith
     $router->get('/hadiths', [HadithApiController::class, 'index']);

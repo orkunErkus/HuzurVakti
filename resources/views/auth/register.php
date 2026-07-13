@@ -24,7 +24,7 @@
                         <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span class="text-red-700 text-sm"><?php echo e($errors); ?></span>
+                        <span class="text-red-700 text-sm"><?php echo e(implode(' ', array_map(fn($e) => is_array($e) ? implode(' ', $e) : $e, $errors))); ?></span>
                     </div>
                 </div>
                 <?php endif; ?>
@@ -45,7 +45,7 @@
                             <input
                                 type="text"
                                 id="name"
-                                name="name"
+                                name="full_name"
                                 required
                                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
                                 placeholder="Adınız Soyadınız"

@@ -1,23 +1,21 @@
 <?php
 
-define('ROOT_PATH', dirname(__DIR__));
+define('ROOT_PATH', '/home/u656038300/domains/huzurvakti.softdata.com.tr/huzur_vakti');
+
+$config = require ROOT_PATH . '/config.php';
+foreach ($config as $k => $v) {
+    $_ENV[$k] = $v;
+    putenv("$k=$v");
+}
 
 require ROOT_PATH . '/vendor/autoload.php';
-
-$dotenv = Dotenv\Dotenv::createImmutable(ROOT_PATH);
-$dotenv->load();
 
 session_start();
 
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: DENY');
+header('X-Frame-Options: SAMEORIGIN');
 header('X-XSS-Protection: 1; mode=block');
-header('Referrer-Policy: strict-origin-when-cross-origin');
-
-if (env('APP_ENV') === 'production') {
-    header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
-}
 
 $router = new App\Core\Router();
 

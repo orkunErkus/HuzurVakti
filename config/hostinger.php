@@ -1,0 +1,23 @@
+<?php
+return [
+    'APP_NAME' => 'Huzur Vakti',
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => false,
+    'APP_KEY' => 'base64:MasTek5237-*1',
+    'APP_URL' => 'https://huzurvakti.softdata.com.tr',
+    'DB_HOST' => '127.0.0.1',
+    'DB_PORT' => '3306',
+    'DB_DATABASE' => 'u656038300_huzur',
+    'DB_USERNAME' => 'u656038300_maniacq10',
+    'DB_PASSWORD' => 'MasTek5237-123',
+    'JWT_SECRET' => 'MasTek5237-*1*-',
+    'JWT_EXPIRY' => 2592000,
+    'JWT_REFRESH_EXPIRY' => 2592000,
+    'MAIL_HOST' => 'smtp.gmail.com',
+    'MAIL_PORT' => 587,
+    'MAIL_USERNAME' => 'maniacq52@gmail.com',
+    'MAIL_PASSWORD' => 'vwejfsfxszybuccw',
+    'MAIL_FROM' => 'maniacq52@gmail.com',
+    'RATE_LIMIT_MAX' => 60,
+    'RATE_LIMIT_WINDOW' => 60,
+];

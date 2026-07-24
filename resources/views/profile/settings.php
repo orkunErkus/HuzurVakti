@@ -17,7 +17,7 @@ $hideNav = true;
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <h1 class="text-lg font-bold text-gray-800 dark:text-white">Ayarlar</h1>
+            <h1 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('settings'); ?></h1>
         </div>
     </div>
 
@@ -25,34 +25,45 @@ $hideNav = true;
 
         <!-- Tema -->
         <section class="mb-8">
-            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Görünüm</h2>
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3"><?php echo __('theme'); ?></h2>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <template x-for="theme in themes" :key="theme.id">
+                    <button
+                        @click="setTheme(theme.id)"
+                        class="w-full flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+                        :class="settings.theme === theme.id ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''"
+                    >
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+                                 :class="theme.id === 'dark' ? 'bg-gray-800 text-yellow-400' : (theme.id === 'light' ? 'bg-yellow-100 text-yellow-600' : 'bg-gradient-to-br from-yellow-100 to-gray-800 text-gray-600')">
+                                <svg x-show="theme.id === 'light'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <svg x-show="theme.id === 'dark'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                                </svg>
+                                <svg x-show="theme.id === 'system'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm" x-text="theme.name"></span>
+                        </div>
+                        <div
+                            x-show="settings.theme === theme.id"
+                            class="w-6 h-6 bg-emerald-600 rounded-full flex items-center justify-center"
+                        >
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
-                        <span class="font-semibold text-gray-800 dark:text-white text-sm">Karanlık Tema</span>
-                    </div>
-                    <button
-                        @click="toggleTheme()"
-                        class="relative inline-flex h-7 w-12 items-center rounded-full transition-colors"
-                        :class="settings.theme === 'dark' ? 'bg-emerald-600' : 'bg-gray-300 dark:bg-gray-600'"
-                    >
-                        <span
-                            class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform shadow-sm"
-                            :class="settings.theme === 'dark' ? 'translate-x-6' : 'translate-x-1'"
-                        ></span>
                     </button>
-                </div>
+                </template>
             </div>
         </section>
 
         <!-- Dil -->
         <section class="mb-8">
-            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Dil</h2>
+            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3"><?php echo __('language'); ?></h2>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <template x-for="lang in languages" :key="lang.code">
                     <button
@@ -79,12 +90,12 @@ $hideNav = true;
 
         <!-- Yazı Boyutu -->
         <section class="mb-8">
-            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Yazı Boyutu</h2>
+            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3"><?php echo __('font_size'); ?></h2>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
                 <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm text-gray-600 dark:text-gray-400">Küçük</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400"><?php echo __('small'); ?></span>
                     <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400" x-text="getFontSizeLabel()"></span>
-                    <span class="text-sm text-gray-600 dark:text-gray-400">Büyük</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400"><?php echo __('large'); ?></span>
                 </div>
                 <input
                     type="range"
@@ -92,6 +103,7 @@ $hideNav = true;
                     max="24"
                     step="2"
                     x-model="settings.font_size"
+                    @input="settings.font_size = parseInt($event.target.value); document.documentElement.style.fontSize = settings.font_size + 'px'; localStorage.setItem('font_size', settings.font_size)"
                     class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
                 <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
@@ -104,7 +116,7 @@ $hideNav = true;
 
         <!-- Bildirimler -->
         <section class="mb-8">
-            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Bildirimler</h2>
+            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3"><?php echo __('notifications'); ?></h2>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
 
                 <!-- Namaz Vakitleri Bildirimi -->
@@ -116,8 +128,8 @@ $hideNav = true;
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Namaz Vakitleri</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Vakitlerden haberdar olun</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('prayer_notification'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('prayer_notification_desc'); ?></span>
                         </div>
                     </div>
                     <button
@@ -141,8 +153,8 @@ $hideNav = true;
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Hatim Hatırlatıcı</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Günlük okuma hatırlatması</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('khatim_reminder'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('khatim_reminder_desc'); ?></span>
                         </div>
                     </div>
                     <button
@@ -166,8 +178,8 @@ $hideNav = true;
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Dua Bildirimleri</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Güzel dua ve mesajlar</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('dua_notifications'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('dua_notifications_desc'); ?></span>
                         </div>
                     </div>
                     <button
@@ -191,8 +203,8 @@ $hideNav = true;
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Günün Hadisi</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Her gün bir hadis</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('daily_hadith_notification'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('daily_hadith_notification_desc'); ?></span>
                         </div>
                     </div>
                     <button
@@ -212,27 +224,29 @@ $hideNav = true;
 
         <!-- Namaz Ayarları -->
         <section class="mb-8">
-            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Namaz Ayarları</h2>
+            <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3"><?php echo __('prayer_settings'); ?></h2>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 space-y-4">
 
                 <!-- Hesaplama Yöntemi -->
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Hesaplama Yöntemi</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"><?php echo __('calculation_method'); ?></label>
                     <select
                         x-model="settings.calculation_method"
                         class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                     >
                         <option value="diyanet">Diyanet İşleri Başkanlığı</option>
-                        <option value="isna">Islamic Society of North America</option>
                         <option value="mwl">Muslim World League</option>
+                        <option value="isna">Islamic Society of North America</option>
                         <option value="egypt">Egyptian General Authority</option>
                         <option value="karachi">University of Islamic Sciences, Karachi</option>
+                        <option value="tehran">Tehran University</option>
+                        <option value="jafari">Jafari</option>
                     </select>
                 </div>
 
                 <!-- Ezan Sesi -->
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Ezan Sesi</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"><?php echo __('adhan_sound'); ?></label>
                     <div class="space-y-2">
                         <template x-for="sound in adhanSounds" :key="sound.id">
                             <button
@@ -272,7 +286,7 @@ $hideNav = true;
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                             </svg>
                         </div>
-                        <span class="font-medium text-gray-800 dark:text-white text-sm">Titreşim</span>
+                        <span class="font-medium text-gray-800 dark:text-white text-sm"><?php echo __('vibration'); ?></span>
                     </div>
                     <button
                         @click="settings.vibration = !settings.vibration"
@@ -314,20 +328,25 @@ $hideNav = true;
 function settingsApp() {
     return {
         saving: false,
+        themes: [
+            { id: 'light', name: <?php echo json_encode(__('light')); ?> },
+            { id: 'dark', name: <?php echo json_encode(__('dark')); ?> },
+            { id: 'system', name: <?php echo json_encode(__('system')); ?> }
+        ],
         languages: [
-            { code: 'tr', name: 'Türkçe', flag: '\u{1F1F9}\u{1F1F7}' },
-            { code: 'en', name: 'English', flag: '\u{1F1EC}\u{1F1E7}' },
-            { code: 'ar', name: '\u{0627}\u{0644}\u{0639}\u{0631}\u{0628}\u{064A}\u{0629}', flag: '\u{1F1F8}\u{1F1E6}' }
+            { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
+            { code: 'en', name: 'English', flag: '🇬🇧' },
+            { code: 'ar', name: 'العربية', flag: '🇸🇦' }
         ],
         adhanSounds: [
-            { id: 'marmara', name: 'Marmara \u{0130}lahileri' },
-            { id: 'surrevver', name: 'Surevver' },
-            { id: 'mekke', name: 'Mekke Ezan\u{0131}' },
-            { id: 'medine', name: 'Medine Ezan\u{0131}' },
-            { id: 'standard', name: 'Standart' }
+            { id: 'marmara', name: <?php echo json_encode(__('marmara_sounds')); ?> },
+            { id: 'surrevver', name: <?php echo json_encode(__('surrevver')); ?> },
+            { id: 'mekke', name: <?php echo json_encode(__('mecca_adhan')); ?> },
+            { id: 'medine', name: <?php echo json_encode(__('medina_adhan')); ?> },
+            { id: 'standard', name: <?php echo json_encode(__('standard')); ?> }
         ],
         settings: {
-            theme: <?php echo json_encode($settings['theme'] ?? 'light'); ?>,
+            theme: <?php echo json_encode($settings['theme'] ?? 'system'); ?>,
             language: <?php echo json_encode($settings['language'] ?? 'tr'); ?>,
             font_size: <?php echo (int)($settings['font_size'] ?? 16); ?>,
             city: <?php echo json_encode($settings['city'] ?? ''); ?>,
@@ -343,39 +362,74 @@ function settingsApp() {
             }
         },
         init() {
-            if (this.settings.theme === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
+            localStorage.setItem('theme_mode', this.settings.theme);
+            this.settings.font_size = parseInt(this.settings.font_size) || 16;
+            localStorage.setItem('font_size', this.settings.font_size);
+            document.documentElement.style.fontSize = this.settings.font_size + 'px';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = this.settings.theme === 'dark' || (this.settings.theme === 'system' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
         },
-        toggleTheme() {
-            this.settings.theme = this.settings.theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.classList.toggle('dark');
+        setTheme(themeId) {
+            this.settings.theme = themeId;
+            localStorage.setItem('theme_mode', themeId);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = themeId === 'dark' || (themeId === 'system' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
         },
         getFontSizeLabel() {
             const size = parseInt(this.settings.font_size);
-            if (size <= 14) return 'K\u{00FC}\u{00E7}\u{00FC}k';
-            if (size <= 18) return 'Orta';
-            if (size <= 22) return 'B\u{00FC}\u{00FC}k';
-            return '\u{00C7}ok B\u{00FC}\u{00FC}k';
+            if (size <= 14) return <?php echo json_encode(__('small')); ?>;
+            if (size <= 18) return <?php echo json_encode(__('medium')); ?>;
+            if (size <= 22) return <?php echo json_encode(__('large')); ?>;
+            return <?php echo json_encode(__('extra_large')); ?>;
         },
         saveSettings() {
             this.saving = true;
-            fetch('/api/v1/profile', {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(this.settings)
-            })
-            .then(res => res.json())
+            localStorage.setItem('theme_mode', this.settings.theme);
+            localStorage.setItem('font_size', this.settings.font_size);
+            document.documentElement.style.fontSize = this.settings.font_size + 'px';
+
+            Promise.all([
+                fetch('/api/v1/theme', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ theme: this.settings.theme })
+                }),
+                fetch('/api/v1/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        font_size: parseInt(this.settings.font_size),
+                        calculation_method: this.settings.calculation_method,
+                        adhan_sound: this.settings.adhan_sound,
+                        vibration: this.settings.vibration ? 1 : 0,
+                        notification_enabled: 1,
+                        notification_fajr: this.settings.notifications.prayer ? 1 : 0,
+                        notification_dhuhr: this.settings.notifications.prayer ? 1 : 0,
+                        notification_asr: this.settings.notifications.prayer ? 1 : 0,
+                        notification_maghrib: this.settings.notifications.prayer ? 1 : 0,
+                        notification_isha: this.settings.notifications.prayer ? 1 : 0,
+                        notification_khatim: this.settings.notifications.hatim ? 1 : 0,
+                        notification_daily_verse: this.settings.notifications.dua ? 1 : 0,
+                        notification_daily_hadith: this.settings.notifications.hadith ? 1 : 0,
+                    })
+                }),
+                fetch('/api/v1/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ language: this.settings.language })
+                })
+            ])
+            .then(res => Promise.all(res.map(r => r.json())))
             .then(data => {
                 this.saving = false;
-                if (data.success) {
-                    alert('Ayarlar kaydedildi!');
-                }
+                alert(<?php echo json_encode(__('settings_saved')); ?>);
+                window.location.reload();
             })
             .catch(() => {
                 this.saving = false;
+                alert(<?php echo json_encode(__('settings_error')); ?>);
             });
         }
     };

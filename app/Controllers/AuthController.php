@@ -76,12 +76,14 @@ class AuthController extends Controller
         $refreshToken = JwtHelper::generateRefreshToken($tokenPayload);
 
         $db = Database::getInstance();
+        $expiry = (int) env('JWT_EXPIRY', 315360000);
+        $refreshExpiry = (int) env('JWT_REFRESH_EXPIRY', 315360000);
         $db->insert('api_tokens', [
             'user_id' => $user['id'],
             'token' => $token,
             'refresh_token' => $refreshToken,
-            'expires_at' => date('Y-m-d H:i:s', time() + 900),
-            'refresh_expires_at' => date('Y-m-d H:i:s', time() + 2592000),
+            'expires_at' => date('Y-m-d H:i:s', time() + $expiry),
+            'refresh_expires_at' => date('Y-m-d H:i:s', time() + $refreshExpiry),
         ]);
 
         $db->insert('audit_logs', [
@@ -167,12 +169,14 @@ class AuthController extends Controller
         $refreshToken = JwtHelper::generateRefreshToken($tokenPayload);
 
         $db = Database::getInstance();
+        $expiry = (int) env('JWT_EXPIRY', 315360000);
+        $refreshExpiry = (int) env('JWT_REFRESH_EXPIRY', 315360000);
         $db->insert('api_tokens', [
             'user_id' => $userId,
             'token' => $token,
             'refresh_token' => $refreshToken,
-            'expires_at' => date('Y-m-d H:i:s', time() + 900),
-            'refresh_expires_at' => date('Y-m-d H:i:s', time() + 2592000),
+            'expires_at' => date('Y-m-d H:i:s', time() + $expiry),
+            'refresh_expires_at' => date('Y-m-d H:i:s', time() + $refreshExpiry),
         ]);
 
         $user = $this->userModel->find($userId);

@@ -6,7 +6,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
-                Dualar
+                <?php echo __('duas'); ?>
             </h1>
         </div>
     </header>
@@ -19,7 +19,7 @@
                 <svg class="w-5 h-5 text-gold-600" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
-                <span class="text-gold-700 font-semibold text-sm">Günün Duası</span>
+                <span class="text-gold-700 font-semibold text-sm"><?php echo __('daily_dua'); ?></span>
             </div>
             <p class="text-right text-xl leading-loose font-arabic text-gold-900 mb-3" x-text="dailyDua.arabic"></p>
             <p class="text-gold-800 font-medium mb-2" x-text="dailyDua.translation"></p>
@@ -72,31 +72,31 @@
                 selectedCategory: null,
                 dailyDua: {
                     arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-                    translation: 'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru!',
-                    source: 'Bakara Suresi, 201. Ayet'
+                    translation: '<?php echo __("daily_dua_translation"); ?>',
+                    source: '<?php echo __("daily_dua_source"); ?>'
                 },
                 categories: [
-                    { id: 1, name: 'Sabah' }, { id: 2, name: 'Akşam' }, { id: 3, name: 'Namaz Sonrası' },
-                    { id: 4, name: 'Yemek' }, { id: 5, name: 'Yolculuk' }, { id: 6, name: 'Hastalık' },
-                    { id: 7, name: 'Yağmur' }, { id: 8, name: 'İstihare' }, { id: 9, name: 'Ramazan' },
-                    { id: 10, name: 'Hac ve Umre' }, { id: 11, name: 'Tövbe' }, { id: 12, name: 'Şükür' }
+                    { id: 1, name: '<?php echo __("category_sabah"); ?>' }, { id: 2, name: '<?php echo __("category_aksam"); ?>' }, { id: 3, name: '<?php echo __("category_namaz_sonrasi"); ?>' },
+                    { id: 4, name: '<?php echo __("category_yemek"); ?>' }, { id: 5, name: '<?php echo __("category_yolculuk"); ?>' }, { id: 6, name: '<?php echo __("category_hastalik"); ?>' },
+                    { id: 7, name: '<?php echo __("category_yagmur"); ?>' }, { id: 8, name: '<?php echo __("category_istihare"); ?>' }, { id: 9, name: '<?php echo __("category_ramazan"); ?>' },
+                    { id: 10, name: '<?php echo __("category_hac_umre"); ?>' }, { id: 11, name: '<?php echo __("category_tovbe"); ?>' }, { id: 12, name: '<?php echo __("category_sukur"); ?>' }
                 ],
                 duas: [
-                    { id: 1, title: 'Sabah Duaları', category: 'Sabah', arabicSnippet: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ' },
-                    { id: 2, title: 'Akşam Duaları', category: 'Akşam', arabicSnippet: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ' },
-                    { id: 3, title: 'Namaz Sonrası Tespih', category: 'Namaz Sonrası', arabicSnippet: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ' },
-                    { id: 4, title: 'Yemek Duası', category: 'Yemek', arabicSnippet: 'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ' },
-                    { id: 5, title: 'Yolculuk Duası', category: 'Yolculuk', arabicSnippet: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا' },
-                    { id: 6, title: 'Hasta Ziyareti Duası', category: 'Hastalık', arabicSnippet: 'أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ' },
-                    { id: 7, title: 'Yağmur Duası', category: 'Yağmur', arabicSnippet: 'اللَّهُمَّ صَيِّبًا نَافِعًا' },
-                    { id: 8, title: 'İstihare Namazı', category: 'İstihare', arabicSnippet: 'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ' },
-                    { id: 9, title: 'Teravih Namazı Duaları', category: 'Ramazan', arabicSnippet: 'اللَّهُمَّ اشْرَحْ لِي صَدْرِي' },
-                    { id: 10, title: 'Hac Duaları', category: 'Hac ve Umre', arabicSnippet: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ' },
-                    { id: 11, title: 'Tövbe Duası', category: 'Tövbe', arabicSnippet: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ' },
-                    { id: 12, title: 'Şükür Duası', category: 'Şükür', arabicSnippet: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا' },
-                    { id: 13, title: 'Kur\'an Tilaveti Sonrası', category: 'Namaz Sonrası', arabicSnippet: 'اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ' },
-                    { id: 14, title: 'Uykudan Uyanma Duası', category: 'Sabah', arabicSnippet: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا' },
-                    { id: 15, title: 'Yatma Duası', category: 'Akşam', arabicSnippet: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا' }
+                    { id: 1, title: '<?php echo __("dua_sabah_dualari"); ?>', category: '<?php echo __("category_sabah"); ?>', arabicSnippet: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ' },
+                    { id: 2, title: '<?php echo __("dua_aksam_dualari"); ?>', category: '<?php echo __("category_aksam"); ?>', arabicSnippet: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ' },
+                    { id: 3, title: '<?php echo __("dua_namaz_sonrasi_tespih"); ?>', category: '<?php echo __("category_namaz_sonrasi"); ?>', arabicSnippet: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ' },
+                    { id: 4, title: '<?php echo __("dua_yemek_duasi"); ?>', category: '<?php echo __("category_yemek"); ?>', arabicSnippet: 'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ' },
+                    { id: 5, title: '<?php echo __("dua_yolculuk_duasi"); ?>', category: '<?php echo __("category_yolculuk"); ?>', arabicSnippet: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا' },
+                    { id: 6, title: '<?php echo __("dua_hasta_ziyareti_duasi"); ?>', category: '<?php echo __("category_hastalik"); ?>', arabicSnippet: 'أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ' },
+                    { id: 7, title: '<?php echo __("dua_yagmur_duasi"); ?>', category: '<?php echo __("category_yagmur"); ?>', arabicSnippet: 'اللَّهُمَّ صَيِّبًا نَافِعًا' },
+                    { id: 8, title: '<?php echo __("dua_istihare_namazi"); ?>', category: '<?php echo __("category_istihare"); ?>', arabicSnippet: 'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ' },
+                    { id: 9, title: '<?php echo __("dua_teravih_namazi_dualari"); ?>', category: '<?php echo __("category_ramazan"); ?>', arabicSnippet: 'اللَّهُمَّ اشْرَحْ لِي صَدْرِي' },
+                    { id: 10, title: '<?php echo __("dua_hac_dualari"); ?>', category: '<?php echo __("category_hac_umre"); ?>', arabicSnippet: 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ' },
+                    { id: 11, title: '<?php echo __("dua_tovbe_duasi"); ?>', category: '<?php echo __("category_tovbe"); ?>', arabicSnippet: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ' },
+                    { id: 12, title: '<?php echo __("dua_sukur_duasi"); ?>', category: '<?php echo __("category_sukur"); ?>', arabicSnippet: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا' },
+                    { id: 13, title: '<?php echo __("dua_kuran_tilaveti_sonrasi"); ?>', category: '<?php echo __("category_namaz_sonrasi"); ?>', arabicSnippet: 'اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ' },
+                    { id: 14, title: '<?php echo __("dua_uykudan_uyanma_duasi"); ?>', category: '<?php echo __("category_sabah"); ?>', arabicSnippet: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا' },
+                    { id: 15, title: '<?php echo __("dua_yatma_duasi"); ?>', category: '<?php echo __("category_aksam"); ?>', arabicSnippet: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا' }
                 ],
 
                 get filteredDuas() {

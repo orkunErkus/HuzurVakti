@@ -59,6 +59,7 @@ $router->get('/ara', [SearchController::class, 'index']);
 
 // Qibla
 $router->get('/kible', [QiblaController::class, 'index']);
+$router->get('/kible/sapma', [QiblaController::class, 'declination']);
 
 // Profile
 $router->get('/profil', [ProfileController::class, 'index']);

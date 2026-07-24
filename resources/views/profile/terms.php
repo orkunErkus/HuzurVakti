@@ -10,7 +10,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <h1 class="text-lg font-bold text-gray-800 dark:text-white">Kullanım Şartları</h1>
+            <h1 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('terms_of_use'); ?></h1>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 space-y-5">
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">1. Kabul</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('acceptance'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Huzur Vakti uygulamasını kullanarak bu şartları kabul etmiş sayılırsınız.
                     Bu şartları kabul etmiyorsanız, uygulamayı kullanmamalısınız.
@@ -26,7 +26,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">2. Kullanım Lisansı</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('license'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Bu uygulama kişisel ve ticari olmayan kullanım için lisanslanmıştır.
                     Uygulamayı kopyalamak, değiştirmek veya dağıtmak yasaktır.
@@ -34,7 +34,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">3. İçerik</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('content'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Kur'an-ı Kerim metinleri Diyanet İşleri Başkanlığı kaynaklarından alınmıştır.
                     Hadis ve dua içerikleri güvenilir İslam kaynaklarından derlenmiştir.
@@ -43,7 +43,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">4. Sorumluluk Reddi</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('disclaimer'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Uygulama "olduğu gibi" sunulmaktadır. Namaz vakitleri tahminidir ve
                     gerçek vakitlerle küçük farklılıklar olabilir. Dini sorularınız için
@@ -52,7 +52,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">5. Hesap Sorumluluğu</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('account_responsibility'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Hesabınızın güvenliği sizin sorumluluğunuzdadır. Şifrenizi kimseyle
                     paylaşmamalısınız. Hesabınızda yapılacak işlemlerden siz sorumlusunuz.
@@ -60,7 +60,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">6. Değişiklikler</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('changes'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Bu şartları istediğimiz zaman değiştirme hakkını saklı tutarız.
                     Değişiklikler uygulamayı kullandığınız anda geçerli olur.

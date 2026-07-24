@@ -53,13 +53,15 @@ class AuthApiController extends Controller
         $token = JwtHelper::generateToken($tokenPayload);
         $refreshToken = JwtHelper::generateRefreshToken($tokenPayload);
 
+        $expiry = (int) env('JWT_EXPIRY', 315360000);
+        $refreshExpiry = (int) env('JWT_REFRESH_EXPIRY', 315360000);
         $db = Database::getInstance();
         $db->insert('api_tokens', [
             'user_id' => $userId,
             'token' => $token,
             'refresh_token' => $refreshToken,
-            'expires_at' => date('Y-m-d H:i:s', time() + 900),
-            'refresh_expires_at' => date('Y-m-d H:i:s', time() + 2592000),
+            'expires_at' => date('Y-m-d H:i:s', time() + $expiry),
+            'refresh_expires_at' => date('Y-m-d H:i:s', time() + $refreshExpiry),
         ]);
 
         $user = $this->userModel->find($userId);
@@ -104,13 +106,15 @@ class AuthApiController extends Controller
         $token = JwtHelper::generateToken($tokenPayload);
         $refreshToken = JwtHelper::generateRefreshToken($tokenPayload);
 
+        $expiry = (int) env('JWT_EXPIRY', 315360000);
+        $refreshExpiry = (int) env('JWT_REFRESH_EXPIRY', 315360000);
         $db = Database::getInstance();
         $db->insert('api_tokens', [
             'user_id' => $user['id'],
             'token' => $token,
             'refresh_token' => $refreshToken,
-            'expires_at' => date('Y-m-d H:i:s', time() + 900),
-            'refresh_expires_at' => date('Y-m-d H:i:s', time() + 2592000),
+            'expires_at' => date('Y-m-d H:i:s', time() + $expiry),
+            'refresh_expires_at' => date('Y-m-d H:i:s', time() + $refreshExpiry),
         ]);
 
         $db->insert('audit_logs', [
@@ -182,12 +186,14 @@ class AuthApiController extends Controller
             'is_revoked' => 1,
         ], 'id = ?', [$tokenRecord['id']]);
 
+        $expiry = (int) env('JWT_EXPIRY', 315360000);
+        $refreshExpiry = (int) env('JWT_REFRESH_EXPIRY', 315360000);
         $db->insert('api_tokens', [
             'user_id' => $userId,
             'token' => $newToken,
             'refresh_token' => $newRefreshToken,
-            'expires_at' => date('Y-m-d H:i:s', time() + 900),
-            'refresh_expires_at' => date('Y-m-d H:i:s', time() + 2592000),
+            'expires_at' => date('Y-m-d H:i:s', time() + $expiry),
+            'refresh_expires_at' => date('Y-m-d H:i:s', time() + $refreshExpiry),
         ]);
 
         $this->success([

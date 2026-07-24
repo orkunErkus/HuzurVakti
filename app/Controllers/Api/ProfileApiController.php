@@ -78,6 +78,12 @@ class ProfileApiController extends Controller
         if (!empty($input['phone'])) {
             $updateData['phone'] = $input['phone'];
         }
+        if (!empty($input['theme']) && in_array($input['theme'], ['light', 'dark', 'system'])) {
+            $updateData['theme'] = $input['theme'];
+        }
+        if (!empty($input['language']) && in_array($input['language'], ['tr', 'en', 'ar'])) {
+            $updateData['language'] = $input['language'];
+        }
 
         if (!empty($input['password'])) {
             if (($input['password'] ?? '') !== ($input['password_confirmation'] ?? '')) {
@@ -102,6 +108,13 @@ class ProfileApiController extends Controller
         $user = $this->userModel->find($userId);
         unset($user['password']);
 
+        if (isset($updateData['theme'])) {
+            $_SESSION['user']['theme'] = $user['theme'];
+        }
+        if (isset($updateData['language'])) {
+            $_SESSION['user']['language'] = $user['language'];
+        }
+
         $this->success(['user' => $user], 'Profil güncellendi.');
     }
 
@@ -120,6 +133,14 @@ class ProfileApiController extends Controller
             'language', 'notification_enabled', 'prayer_notification',
             'azan_notification', 'vibration', 'font_size',
             'location_id', 'calculation_method', 'madhab',
+            'adhan_sound', 'adhan_volume', 'auto_location',
+            'notification_fajr', 'notification_dhuhr', 'notification_asr',
+            'notification_maghrib', 'notification_isha', 'notification_friday',
+            'friday_mute_enabled',
+            'notification_kandil', 'notification_ramadan',
+            'notification_daily_verse', 'notification_daily_hadith',
+            'notification_khatim', 'notification_countdown',
+            'reminder_minutes', 'dark_mode',
         ];
 
         $updateData = array_intersect_key($input, array_flip($allowedSettings));
@@ -134,6 +155,39 @@ class ProfileApiController extends Controller
         $settings = $this->userModel->getSettings($userId);
 
         $this->success(['settings' => $settings], 'Ayarlar güncellendi.');
+    }
+
+    public function saveLocation(): void
+    {
+        $userId = $this->getAuthUser()['id'] ?? null;
+
+        if (!$userId) {
+            $this->error('Giriş yapmanız gerekiyor.', [], 401);
+            return;
+        }
+
+        $input = $this->getJsonInput();
+
+        $db = Database::getInstance();
+        $updateData = [
+            'updated_at' => now(),
+        ];
+
+        if (isset($input['city'])) {
+            $updateData['city'] = $input['city'];
+        }
+        if (isset($input['district'])) {
+            $updateData['district'] = $input['district'] ?: ($input['city'] ?? null);
+        }
+        if (isset($input['auto_location'])) {
+            $updateData['auto_location'] = $input['auto_location'] ? 1 : 0;
+        }
+
+        if (count($updateData) > 1) {
+            $db->update('user_settings', $updateData, 'user_id = ?', [$userId]);
+        }
+
+        $this->success([], 'Konum kaydedildi.');
     }
 
     public function updateTheme(): void
@@ -158,6 +212,8 @@ class ProfileApiController extends Controller
 
         $db = Database::getInstance();
         $db->update('users', ['theme' => $input['theme']], 'id = ?', [$userId]);
+
+        $_SESSION['user']['theme'] = $input['theme'];
 
         $this->success(['theme' => $input['theme']], 'Tema güncellendi.');
     }

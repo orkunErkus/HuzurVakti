@@ -16,6 +16,11 @@ RewriteCond %{REQUEST_URI} !^/composer\.(json|lock)$
 RewriteCond %{REQUEST_URI} !^\.env
 RewriteRule ^(.*)$ public/$1 [L]
 
+# Return 404 for missing static assets instead of routing to PHP
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json|webp)$ [NC]
+RewriteRule .* - [R=404,L]
+
 # Public dizinindeki dosya ve dizinleri koru
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

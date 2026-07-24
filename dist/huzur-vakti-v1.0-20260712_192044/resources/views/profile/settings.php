@@ -26,27 +26,38 @@ $hideNav = true;
         <!-- Tema -->
         <section class="mb-8">
             <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Görünüm</h2>
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <template x-for="theme in themes" :key="theme.id">
+                    <button
+                        @click="setTheme(theme.id)"
+                        class="w-full flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+                        :class="settings.theme === theme.id ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''"
+                    >
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+                                 :class="theme.id === 'dark' ? 'bg-gray-800 text-yellow-400' : (theme.id === 'light' ? 'bg-yellow-100 text-yellow-600' : 'bg-gradient-to-br from-yellow-100 to-gray-800 text-gray-600')">
+                                <svg x-show="theme.id === 'light'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <svg x-show="theme.id === 'dark'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                                </svg>
+                                <svg x-show="theme.id === 'system'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm" x-text="theme.name"></span>
+                        </div>
+                        <div
+                            x-show="settings.theme === theme.id"
+                            class="w-6 h-6 bg-emerald-600 rounded-full flex items-center justify-center"
+                        >
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
-                        <span class="font-semibold text-gray-800 dark:text-white text-sm">Karanlık Tema</span>
-                    </div>
-                    <button
-                        @click="toggleTheme()"
-                        class="relative inline-flex h-7 w-12 items-center rounded-full transition-colors"
-                        :class="settings.theme === 'dark' ? 'bg-emerald-600' : 'bg-gray-300 dark:bg-gray-600'"
-                    >
-                        <span
-                            class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform shadow-sm"
-                            :class="settings.theme === 'dark' ? 'translate-x-6' : 'translate-x-1'"
-                        ></span>
                     </button>
-                </div>
+                </template>
             </div>
         </section>
 
@@ -92,6 +103,7 @@ $hideNav = true;
                     max="24"
                     step="2"
                     x-model="settings.font_size"
+                    @input="settings.font_size = parseInt($event.target.value); document.documentElement.style.fontSize = settings.font_size + 'px'; localStorage.setItem('font_size', settings.font_size)"
                     class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
                 <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
@@ -314,20 +326,25 @@ $hideNav = true;
 function settingsApp() {
     return {
         saving: false,
+        themes: [
+            { id: 'light', name: 'Açık' },
+            { id: 'dark', name: 'Karanlık' },
+            { id: 'system', name: 'Sistem' }
+        ],
         languages: [
-            { code: 'tr', name: 'Türkçe', flag: '\u{1F1F9}\u{1F1F7}' },
-            { code: 'en', name: 'English', flag: '\u{1F1EC}\u{1F1E7}' },
-            { code: 'ar', name: '\u{0627}\u{0644}\u{0639}\u{0631}\u{0628}\u{064A}\u{0629}', flag: '\u{1F1F8}\u{1F1E6}' }
+            { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
+            { code: 'en', name: 'English', flag: '🇬🇧' },
+            { code: 'ar', name: 'العربية', flag: '🇸🇦' }
         ],
         adhanSounds: [
-            { id: 'marmara', name: 'Marmara \u{0130}lahileri' },
+            { id: 'marmara', name: 'Marmara İlahileri' },
             { id: 'surrevver', name: 'Surevver' },
-            { id: 'mekke', name: 'Mekke Ezan\u{0131}' },
-            { id: 'medine', name: 'Medine Ezan\u{0131}' },
+            { id: 'mekke', name: 'Mekke Ezanı' },
+            { id: 'medine', name: 'Medine Ezanı' },
             { id: 'standard', name: 'Standart' }
         ],
         settings: {
-            theme: <?php echo json_encode($settings['theme'] ?? 'light'); ?>,
+            theme: <?php echo json_encode($settings['theme'] ?? 'system'); ?>,
             language: <?php echo json_encode($settings['language'] ?? 'tr'); ?>,
             font_size: <?php echo (int)($settings['font_size'] ?? 16); ?>,
             city: <?php echo json_encode($settings['city'] ?? ''); ?>,
@@ -343,39 +360,65 @@ function settingsApp() {
             }
         },
         init() {
-            if (this.settings.theme === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
+            localStorage.setItem('theme_mode', this.settings.theme);
+            this.settings.font_size = parseInt(this.settings.font_size) || 16;
+            localStorage.setItem('font_size', this.settings.font_size);
+            document.documentElement.style.fontSize = this.settings.font_size + 'px';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = this.settings.theme === 'dark' || (this.settings.theme === 'system' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
         },
-        toggleTheme() {
-            this.settings.theme = this.settings.theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.classList.toggle('dark');
+        setTheme(themeId) {
+            this.settings.theme = themeId;
+            localStorage.setItem('theme_mode', themeId);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = themeId === 'dark' || (themeId === 'system' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
         },
         getFontSizeLabel() {
             const size = parseInt(this.settings.font_size);
-            if (size <= 14) return 'K\u{00FC}\u{00E7}\u{00FC}k';
+            if (size <= 14) return 'Küçük';
             if (size <= 18) return 'Orta';
-            if (size <= 22) return 'B\u{00FC}\u{00FC}k';
-            return '\u{00C7}ok B\u{00FC}\u{00FC}k';
+            if (size <= 22) return 'Büyük';
+            return 'Çok Büyük';
         },
         saveSettings() {
             this.saving = true;
-            fetch('/api/v1/profile', {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(this.settings)
-            })
-            .then(res => res.json())
+            localStorage.setItem('theme_mode', this.settings.theme);
+            localStorage.setItem('font_size', this.settings.font_size);
+            document.documentElement.style.fontSize = this.settings.font_size + 'px';
+
+            Promise.all([
+                fetch('/api/v1/theme', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ theme: this.settings.theme })
+                }),
+                fetch('/api/v1/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        font_size: parseInt(this.settings.font_size),
+                        calculation_method: this.settings.calculation_method,
+                        adhan_sound: this.settings.adhan_sound,
+                        vibration: this.settings.vibration ? 1 : 0,
+                        notification_enabled: 1,
+                    })
+                }),
+                fetch('/api/v1/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ language: this.settings.language })
+                })
+            ])
+            .then(res => Promise.all(res.map(r => r.json())))
             .then(data => {
                 this.saving = false;
-                if (data.success) {
-                    alert('Ayarlar kaydedildi!');
-                }
+                alert('Ayarlar kaydedildi!');
             })
             .catch(() => {
                 this.saving = false;
+                alert('Bir hata oluştu.');
             });
         }
     };

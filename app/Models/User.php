@@ -8,7 +8,7 @@ class User extends Model
 {
     protected string $table = 'users';
     protected array $fillable = [
-        'uuid', 'full_name', 'email', 'phone', 'password',
+        'uuid', 'full_name', 'email', 'phone', 'avatar', 'password',
         'role', 'status', 'language', 'theme', 'notification_enabled',
         'email_verified_at', 'last_login',
     ];

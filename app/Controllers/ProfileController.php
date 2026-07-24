@@ -14,10 +14,22 @@ class ProfileController extends Controller
         $db = Database::getInstance();
         $user = $this->getAuthUser();
 
+        $freshUser = $db->fetch("SELECT * FROM users WHERE id = ?", [$user['id']]);
+        if ($freshUser) {
+            unset($freshUser['password']);
+            $user = $freshUser;
+            $_SESSION['user'] = $freshUser;
+        }
+
         $settings = $db->fetch(
             "SELECT * FROM user_settings WHERE user_id = ?",
             [$user['id']]
         );
+
+        if ($settings) {
+            $settings['theme'] = $user['theme'] ?? 'system';
+            $settings['language'] = $user['language'] ?? 'tr';
+        }
 
         $stats = [
             'total_prayers' => (int) $db->fetch(
@@ -79,18 +91,105 @@ class ProfileController extends Controller
                 'updated_at' => now(),
             ];
 
+            if (!empty($_FILES['avatar']['tmp_name']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
+                $avatarUrl = $this->uploadAvatar($_FILES['avatar'], $user['id']);
+                if ($avatarUrl) {
+                    $updateData['avatar'] = $avatarUrl;
+                }
+            }
+
             $db->update('users', $updateData, 'id = ?', [$user['id']]);
 
-            $_SESSION['user'] = array_merge($user, $updateData);
+            $freshUser = $db->fetch("SELECT * FROM users WHERE id = ?", [$user['id']]);
+            if ($freshUser) {
+                unset($freshUser['password']);
+                $_SESSION['user'] = $freshUser;
+            }
 
             $this->redirect('/profil/duzenle');
             return;
+        }
+
+        $freshUser = $db->fetch("SELECT * FROM users WHERE id = ?", [$user['id']]);
+        if ($freshUser) {
+            unset($freshUser['password']);
+            $user = $freshUser;
         }
 
         $this->view('profile/edit', [
             'title' => 'Profil Düzenle - Huzur Vakti',
             'user' => $user,
         ]);
+    }
+
+    private function uploadAvatar(array $file, int $userId): ?string
+    {
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return null;
+        }
+
+        $maxSize = 5 * 1024 * 1024;
+        if ($file['size'] > $maxSize || $file['size'] === 0) {
+            return null;
+        }
+
+        $originalName = $file['name'] ?? 'unknown.jpg';
+        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+        $allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        if (!in_array($ext, $allowedExts)) {
+            $ext = 'jpg';
+        }
+
+        $uploadDir = ROOT_PATH . '/storage/uploads/avatars';
+        if (!is_dir($uploadDir)) {
+            if (!mkdir($uploadDir, 0755, true)) {
+                return null;
+            }
+        }
+
+        $filename = 'avatar_' . $userId . '_' . time() . '.' . $ext;
+        $filepath = $uploadDir . '/' . $filename;
+
+        if (!@move_uploaded_file($file['tmp_name'], $filepath)) {
+            return null;
+        }
+
+        $db = Database::getInstance();
+        $row = $db->fetch("SELECT avatar FROM users WHERE id = ?", [$userId]);
+        $oldAvatar = $row['avatar'] ?? null;
+        if ($oldAvatar) {
+            $oldFile = ROOT_PATH . '/storage/uploads/avatars/' . basename($oldAvatar);
+            if (file_exists($oldFile)) {
+                @unlink($oldFile);
+            }
+        }
+
+        return '/avatar/' . $filename;
+    }
+
+    public function serveAvatar(string $filename): void
+    {
+        $path = ROOT_PATH . '/storage/uploads/avatars/' . basename($filename);
+        if (!file_exists($path)) {
+            http_response_code(404);
+            echo '404 Not Found';
+            exit;
+        }
+
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        $mime = match ($ext) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            default => 'image/jpeg',
+        };
+
+        header('Content-Type: ' . $mime);
+        header('Content-Length: ' . filesize($path));
+        header('Cache-Control: public, max-age=86400');
+        readfile($path);
+        exit;
     }
 
     public function notifications(): void
@@ -105,6 +204,18 @@ class ProfileController extends Controller
             [$user['id']]
         );
 
+        if (!$settings) {
+            $db->insert('user_settings', [
+                'user_id' => $user['id'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $settings = $db->fetch(
+                "SELECT * FROM user_settings WHERE user_id = ?",
+                [$user['id']]
+            ) ?: [];
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $input = $this->getInput();
 
@@ -115,11 +226,15 @@ class ProfileController extends Controller
                 'notification_maghrib' => isset($input['notification_maghrib']) ? 1 : 0,
                 'notification_isha' => isset($input['notification_isha']) ? 1 : 0,
                 'notification_friday' => isset($input['notification_friday']) ? 1 : 0,
+                'friday_mute_enabled' => isset($input['friday_mute_enabled']) ? 1 : 0,
                 'notification_kandil' => isset($input['notification_kandil']) ? 1 : 0,
                 'notification_ramadan' => isset($input['notification_ramadan']) ? 1 : 0,
                 'notification_daily_verse' => isset($input['notification_daily_verse']) ? 1 : 0,
                 'notification_daily_hadith' => isset($input['notification_daily_hadith']) ? 1 : 0,
                 'notification_khatim' => isset($input['notification_khatim']) ? 1 : 0,
+                'reminder_minutes' => (int)($input['reminder_minutes'] ?? 10),
+                'adhan_sound' => $input['adhan_sound'] ?? 'marmara',
+                'vibration' => isset($input['vibration']) ? 1 : 0,
                 'updated_at' => now(),
             ];
 
@@ -153,7 +268,7 @@ class ProfileController extends Controller
             $updateData = [
                 'city' => $input['city'] ?? $settings['city'],
                 'district' => $input['district'] ?? $settings['district'],
-                'auto_location' => isset($input['auto_location']) ? 1 : 0,
+                'auto_location' => isset($input['auto_location']) ? 1 : ($settings['auto_location'] ?? 0),
                 'updated_at' => now(),
             ];
 
@@ -273,8 +388,14 @@ class ProfileController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $input = $this->getInput();
+            $category = $input['category'] ?? 'oneri';
             $subject = $input['subject'] ?? '';
             $description = $input['description'] ?? '';
+
+            $allowedCategories = ['yapi_kur', 'istek', 'oneri', 'sikayet'];
+            if (!in_array($category, $allowedCategories)) {
+                $category = 'oneri';
+            }
 
             if (empty($subject) || empty($description)) {
                 $this->view('profile/feedback', [
@@ -288,6 +409,7 @@ class ProfileController extends Controller
             $db = Database::getInstance();
             $db->insert('feedback', [
                 'user_id' => $user['id'],
+                'category' => $category,
                 'subject' => $subject,
                 'description' => $description,
                 'device_info' => $_SERVER['HTTP_USER_AGENT'] ?? '',
@@ -314,22 +436,50 @@ class ProfileController extends Controller
         $db = Database::getInstance();
         $user = $this->getAuthUser();
 
-        $settings = $db->fetch(
+        $dbSettings = $db->fetch(
             "SELECT * FROM user_settings WHERE user_id = ?",
             [$user['id']]
         );
 
-        if (!$settings) {
+        if (!$dbSettings) {
             $db->insert('user_settings', [
                 'user_id' => $user['id'],
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
-            $settings = $db->fetch(
+            $dbSettings = $db->fetch(
                 "SELECT * FROM user_settings WHERE user_id = ?",
                 [$user['id']]
-            );
+            ) ?: [];
         }
+
+        $settings = array_merge([
+            'font_size' => 16,
+            'adhan_sound' => 'marmara',
+            'adhan_volume' => 80,
+            'vibration' => 1,
+            'calculation_method' => 'diyanet',
+            'city' => '',
+            'district' => '',
+            'notification_fajr' => 1,
+            'notification_dhuhr' => 1,
+            'notification_asr' => 1,
+            'notification_maghrib' => 1,
+            'notification_isha' => 1,
+            'notification_friday' => 1,
+            'friday_mute_enabled' => 0,
+            'notification_kandil' => 1,
+            'notification_ramadan' => 1,
+            'notification_daily_verse' => 1,
+            'notification_daily_hadith' => 1,
+            'notification_khatim' => 1,
+            'dark_mode' => 0,
+            'auto_location' => 1,
+            'notification_enabled' => 1,
+        ], $dbSettings);
+
+        $settings['theme'] = $user['theme'] ?? 'system';
+        $settings['language'] = $user['language'] ?? 'tr';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $input = $this->getInput();
@@ -342,6 +492,7 @@ class ProfileController extends Controller
                 'notification_maghrib' => isset($input['notification_maghrib']) ? 1 : 0,
                 'notification_isha' => isset($input['notification_isha']) ? 1 : 0,
                 'notification_friday' => isset($input['notification_friday']) ? 1 : 0,
+                'friday_mute_enabled' => isset($input['friday_mute_enabled']) ? 1 : 0,
                 'notification_kandil' => isset($input['notification_kandil']) ? 1 : 0,
                 'notification_ramadan' => isset($input['notification_ramadan']) ? 1 : 0,
                 'notification_daily_verse' => isset($input['notification_daily_verse']) ? 1 : 0,
@@ -350,13 +501,20 @@ class ProfileController extends Controller
                 'adhan_sound' => $input['adhan_sound'] ?? $settings['adhan_sound'],
                 'adhan_volume' => (int) ($input['adhan_volume'] ?? $settings['adhan_volume']),
                 'vibration' => isset($input['vibration']) ? 1 : 0,
-                'auto_location' => isset($input['auto_location']) ? 1 : 0,
                 'calculation_method' => $input['calculation_method'] ?? $settings['calculation_method'],
-                'city' => $input['city'] ?? $settings['city'],
-                'district' => $input['district'] ?? $settings['district'],
                 'dark_mode' => isset($input['dark_mode']) ? 1 : 0,
                 'updated_at' => now(),
             ];
+
+            if (isset($input['auto_location'])) {
+                $updateData['auto_location'] = $input['auto_location'] == '1' ? 1 : 0;
+            }
+            if (isset($input['city']) && $input['city'] !== '') {
+                $updateData['city'] = $input['city'];
+            }
+            if (isset($input['district']) && $input['district'] !== '') {
+                $updateData['district'] = $input['district'];
+            }
 
             $db->update('user_settings', $updateData, 'user_id = ?', [$user['id']]);
 
@@ -365,6 +523,7 @@ class ProfileController extends Controller
                     'theme' => $input['theme'],
                     'updated_at' => now(),
                 ], 'id = ?', [$user['id']]);
+                $_SESSION['user']['theme'] = $input['theme'];
             }
 
             if (isset($input['language'])) {
@@ -372,6 +531,7 @@ class ProfileController extends Controller
                     'language' => $input['language'],
                     'updated_at' => now(),
                 ], 'id = ?', [$user['id']]);
+                $_SESSION['user']['language'] = $input['language'];
             }
 
             $this->redirect('/ayarlar');

@@ -10,7 +10,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <h1 class="text-lg font-bold text-gray-800 dark:text-white">Gizlilik Politikası</h1>
+            <h1 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('privacy_policy'); ?></h1>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 space-y-5">
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">1. Toplanan Veriler</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('collected_data'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Huzur Vakti uygulaması aşağıdaki verileri toplar:
                 </p>
@@ -32,7 +32,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">2. Verilerin Kullanımı</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('data_usage'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Toplanan veriler yalnızca aşağıdaki amaçlarla kullanılır:
                 </p>
@@ -45,7 +45,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">3. Veri Güvenliği</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('data_security'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Verileriniz endüstri standartlarına uygun güvenlik önlemleriyle korunur. Şifreleriniz
                     Argon2ID algoritması ile şifrelenerek saklanır. Kişisel verileriniz üçüncü taraflarla
@@ -54,14 +54,14 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">4. Çerezler</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('cookies'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Oturum yönetimi için cookie kullanılır. Reklam veya analitik çerez kullanılmaz.
                 </p>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">5. Haklarınız</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('your_rights'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Kişisel verilerinizi görüntüleme, güncelleme veya silme hakkına sahipsiniz.
                     Hesabınızı silerek tüm verilerinizin kalıcı olarak silinmesini talep edebilirsiniz.
@@ -69,7 +69,7 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2">6. İletişim</h2>
+                <h2 class="text-base font-bold text-gray-800 dark:text-white mb-2"><?php echo __('contact'); ?></h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                     Gizlilik politikamızla ilgili sorularınız için
                     <a href="/profil/geri-bildirim" class="text-emerald-600 dark:text-emerald-400 underline">geri bildirim</a>

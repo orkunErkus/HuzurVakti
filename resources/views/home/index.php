@@ -1,16 +1,17 @@
+<?php $bottomNavActive = 'home'; ?>
 <div x-data="dashboard()" class="max-w-lg mx-auto px-4 py-6">
     <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-50 -mx-4 px-4 py-3 flex items-center justify-between mb-6">
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 -mx-4 px-4 py-3 flex items-center justify-between mb-6">
         <div class="flex items-center space-x-3">
             <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
             </div>
-            <span class="font-bold text-emerald-800 text-lg">Huzur Vakti</span>
+            <span class="font-bold text-emerald-800 dark:text-emerald-200 text-lg"><?php echo __('app_name'); ?></span>
         </div>
-        <a href="/namaz" class="text-sm text-emerald-600 font-medium flex items-center gap-1">
-            Tüm Vakitler
+        <a href="/namaz" class="text-sm text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+            <?php echo __('prayer_times'); ?>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
     </header>
@@ -48,14 +49,24 @@
                 <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-5 py-5 border border-white/10 mb-4">
                     <div class="flex items-center justify-between mb-3">
                         <div>
-                            <div class="text-emerald-200 text-xs font-medium tracking-wide mb-1">BIR SONRAKI VAKIT</div>
+                            <div class="text-emerald-200 text-xs font-medium tracking-wide mb-1"><?php echo __('next_prayer'); ?></div>
                             <div class="text-3xl font-black" x-text="nextPrayer?.name || '--'"></div>
                         </div>
                         <div class="text-right">
-                            <div class="text-emerald-200 text-xs font-medium tracking-wide mb-1">VAKIT</div>
+                            <div class="text-emerald-200 text-xs font-medium tracking-wide mb-1"><?php echo __('prayer'); ?></div>
                             <div class="text-2xl font-bold font-mono" x-text="nextPrayer?.time || '--:--'"></div>
                         </div>
                     </div>
+
+                    <!-- Kerahat Uyarısı -->
+                    <template x-if="isNextPrayerInKerahat()">
+                        <div class="mb-3 p-2 bg-amber-500/20 border border-amber-400/30 rounded-lg flex items-center gap-2">
+                            <svg class="w-4 h-4 text-amber-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <span class="text-amber-200 text-xs font-medium">⚠ Kerahat vakti: <span class="font-bold" x-text="getKerahatForNextPrayer()"></span></span>
+                        </div>
+                    </template>
 
                     <!-- Progress Bar -->
                     <div class="w-full bg-white/10 rounded-full h-2 mb-3">
@@ -63,7 +74,7 @@
                     </div>
 
                     <div class="flex items-center justify-center gap-1.5">
-                        <span class="text-emerald-200 text-sm">Kalan süre:</span>
+                        <span class="text-emerald-200 text-sm"><?php echo __('time_remaining'); ?>:</span>
                         <span class="text-4xl font-black font-mono tracking-wider" x-text="countdownMinutes">--:--</span>
                     </div>
                 </div>
@@ -87,63 +98,71 @@
             <!-- Loading -->
             <div x-show="loading" class="text-center py-4">
                 <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-white/30 border-t-white mb-2"></div>
-                <p class="text-emerald-200 text-sm">Namaz vakitleri yükleniyor...</p>
+                <p class="text-emerald-200 text-sm"><?php echo __('prayer_times'); ?>...</p>
             </div>
 
             <!-- No prayer data yet -->
             <div x-show="!nextPrayer && !loading" class="text-center py-4">
-                <p class="text-emerald-200 text-sm">Konum seçerek namaz vakitlerini görüntüleyin</p>
+                <p class="text-emerald-200 text-sm"><?php echo __('location'); ?></p>
             </div>
         </div>
     </div>
 
     <!-- Location Selector -->
-    <div class="bg-white rounded-2xl shadow-lg p-3 mb-6 flex items-center gap-2">
-        <div class="w-9 h-9 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
-            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-        </div>
-        <div class="flex-1 relative">
-            <input type="text" x-model="searchQuery" @input="filterCities()" placeholder="Konumunuzu seçin..."
-                class="w-full px-3 py-2 bg-gray-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-            <div x-show="showCityList && filteredCities.length > 0"
-                class="absolute z-20 w-full bg-white border border-gray-200 rounded-xl mt-1 max-h-56 overflow-y-auto shadow-xl left-0">
-                <template x-for="city in filteredCities" :key="city.id">
-                    <div @click="selectCity(city)" class="px-4 py-2.5 hover:bg-emerald-50 cursor-pointer border-b border-gray-100 last:border-0 text-sm flex items-center gap-2">
-                        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                        </svg>
-                        <div>
-                            <span class="font-semibold text-gray-800" x-text="city.city"></span>
-                            <span class="text-gray-400 mx-1">/</span>
-                            <span class="text-gray-500" x-text="city.region"></span>
-                        </div>
-                    </div>
-                </template>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-4 mb-6">
+        <div class="flex items-center gap-2 mb-3">
+            <div class="w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
             </div>
+            <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm"><?php echo __('location'); ?></span>
         </div>
-        <button @click="getGPSLocation()" class="w-9 h-9 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0 text-emerald-600 hover:bg-emerald-200 transition" title="GPS ile bul">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            </svg>
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+            <select x-model="selectedKey" @change="onProvinceChange()"
+                class="px-3 py-2.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none dark:text-white">
+                <option value=""><?php echo __('city'); ?>...</option>
+                <template x-for="p in provinceList" :key="p.key">
+                    <option :value="p.key" x-text="p.name"></option>
+                </template>
+            </select>
+            <select x-model="selectedDistrict" @change="onDistrictChange()"
+                class="px-3 py-2.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none dark:text-white"
+                :disabled="!selectedKey">
+                <option value=""><?php echo __('district'); ?>...</option>
+                <template x-for="d in districtList" :key="d">
+                    <option :value="d" x-text="d"></option>
+                </template>
+            </select>
+        </div>
+        <div class="flex items-center gap-2 mt-2">
+            <button @click="getGPSLocation()" :disabled="gpsLoading" class="flex-1 text-emerald-600 dark:text-emerald-400 text-xs font-medium flex items-center justify-center gap-1 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-lg transition">
+                <svg x-show="!gpsLoading" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                </svg>
+                <svg x-show="gpsLoading" class="animate-spin w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span x-text="gpsLoading ? 'Aranıyor...' : 'GPS'"></span>
+            </button>
+        </div>
     </div>
 
     <!-- No Location Prompt -->
-    <div x-show="!selectedCity && !loading" class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 mb-6 text-center">
-        <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
-            <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div x-show="!selectedCity && !loading" class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-700 rounded-2xl p-5 mb-6 text-center">
+        <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-amber-500 dark:text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
             </svg>
         </div>
-        <p class="text-amber-800 font-semibold text-sm">Namaz vakitlerini görmek için</p>
-        <p class="text-amber-600 text-xs mt-1">Yukarıdan konumunuzu seçin veya GPS butonuna basın</p>
+        <p class="text-amber-800 dark:text-amber-200 font-semibold text-sm"><?php echo __('next_prayer'); ?></p>
+        <p class="text-amber-600 dark:text-amber-400 text-xs mt-1"><?php echo __('location'); ?></p>
     </div>
 
     <!-- Prayer Times -->
-    <div x-show="todayTimes.length > 0" class="bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
+    <div x-show="todayTimes.length > 0" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden mb-6">
         <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-3 flex items-center justify-between">
             <h3 class="font-semibold text-white flex items-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -152,7 +171,7 @@
                 Namaz Vakitleri
             </h3>
             <a href="/namaz" class="text-emerald-100 text-xs font-medium flex items-center gap-1 hover:text-white transition">
-                Detaylı
+                <?php echo __('prayer_times'); ?>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
         </div>
@@ -161,8 +180,8 @@
                 <template x-for="prayer in todayTimes" :key="prayer.name">
                     <div class="flex items-center justify-between py-2.5 px-3 rounded-xl transition-all duration-300"
                         :class="{
-                            'bg-emerald-50 border border-emerald-200 shadow-sm': prayer.status === 'current',
-                            'bg-amber-50 border border-amber-200': prayer.status === 'next',
+                            'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700 shadow-sm': prayer.status === 'current',
+                            'bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700': prayer.status === 'next',
                             'opacity-50': prayer.status === 'past'
                         }">
                         <div class="flex items-center gap-3">
@@ -170,17 +189,17 @@
                                 :class="{
                                     'bg-emerald-500 text-white': prayer.status === 'current',
                                     'bg-amber-400 text-white': prayer.status === 'next',
-                                    'bg-gray-100 text-gray-400': prayer.status === 'past',
-                                    'bg-emerald-50 text-emerald-600': prayer.status === 'future'
+                                    'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500': prayer.status === 'past',
+                                    'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400': prayer.status === 'future'
                                 }" x-text="prayer.name.charAt(0)"></div>
                             <span class="font-medium text-sm"
-                                :class="{'text-emerald-700': prayer.status === 'current', 'text-amber-700': prayer.status === 'next', 'text-gray-800': true}"
+                                :class="{'text-emerald-700 dark:text-emerald-300': prayer.status === 'current', 'text-amber-700 dark:text-amber-300': prayer.status === 'next', 'text-gray-800 dark:text-gray-100': true}"
                                 x-text="prayer.name"></span>
                             <span x-show="prayer.status === 'current'" class="text-[10px] bg-emerald-500 text-white px-1.5 py-0.5 rounded-full font-semibold">ŞU AN</span>
                             <span x-show="prayer.status === 'next'" class="text-[10px] bg-amber-400 text-white px-1.5 py-0.5 rounded-full font-semibold">SIRADAKİ</span>
                         </div>
                         <span class="font-bold font-mono text-sm"
-                            :class="{'text-emerald-600': prayer.status === 'current', 'text-amber-600': prayer.status === 'next', 'text-gray-400': prayer.status === 'past', 'text-gray-700': prayer.status === 'future'}"
+                            :class="{'text-emerald-600 dark:text-emerald-400': prayer.status === 'current', 'text-amber-600 dark:text-amber-400': prayer.status === 'next', 'text-gray-400 dark:text-gray-500': prayer.status === 'past', 'text-gray-700 dark:text-gray-200': prayer.status === 'future'}"
                             x-text="prayer.time"></span>
                     </div>
                 </template>
@@ -190,7 +209,7 @@
 
     <!-- Daily Verse Card -->
     <?php if ($dailyVerse): ?>
-    <div class="bg-white rounded-2xl shadow-lg p-5 mb-6 border-l-4 border-gold-400">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 mb-6 border-l-4 border-gold-400">
         <div class="flex items-start">
             <div class="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                 <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,8 +217,8 @@
                 </svg>
             </div>
             <div class="flex-1">
-                <h3 class="font-semibold text-gray-800 mb-2">Günün ayeti</h3>
-                <p class="text-gray-600 text-sm leading-relaxed mb-3 italic">
+                <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2"><?php echo __('daily_verse'); ?></h3>
+                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3 italic">
                     "<?php echo e($dailyVerse['text'] ?? ''); ?>"
                 </p>
                 <p class="text-gold-600 text-xs font-medium"><?php echo e($dailyVerse['surah_info'] ?? ''); ?></p>
@@ -210,19 +229,19 @@
 
     <!-- Daily Hadith Card -->
     <?php if ($dailyHadith): ?>
-    <div class="bg-white rounded-2xl shadow-lg p-5 mb-6 border-l-4 border-emerald-400">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 mb-6 border-l-4 border-emerald-400">
         <div class="flex items-start">
-            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
             </div>
             <div class="flex-1">
-                <h3 class="font-semibold text-gray-800 mb-2">Günün hadisi</h3>
-                <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2"><?php echo __('daily_hadith'); ?></h3>
+                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">
                     <?php echo e($dailyHadith['text'] ?? ''); ?>
                 </p>
-                <p class="text-emerald-600 text-xs font-medium"><?php echo e($dailyHadith['source'] ?? ''); ?></p>
+                <p class="text-emerald-600 dark:text-emerald-400 text-xs font-medium"><?php echo e($dailyHadith['source'] ?? ''); ?></p>
             </div>
         </div>
     </div>
@@ -230,44 +249,63 @@
 
     <!-- Quick Actions Grid -->
     <div class="mb-6">
-        <h3 class="font-semibold text-gray-800 mb-4">Hızlı Erişim</h3>
+        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-4"><?php echo __('quick_access'); ?></h3>
         <div class="grid grid-cols-2 gap-4">
-            <a href="/tesbih" class="bg-white rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
-                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mb-3">
-                    <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href="/tesbih" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
+                <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
                     </svg>
                 </div>
-                <span class="font-semibold text-gray-800">Tesbih</span>
-                <span class="text-gray-500 text-xs mt-1">Zikir sayacı</span>
+                <span class="font-semibold text-gray-800 dark:text-gray-100"><?php echo __('tasbih'); ?></span>
+                <span class="text-gray-500 dark:text-gray-400 text-xs mt-1"><?php echo __('tasbih_counter'); ?></span>
             </a>
-            <a href="/hatim" class="bg-white rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
+            <a href="/hatim" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
                 <div class="w-14 h-14 bg-gold-100 rounded-full flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <span class="font-semibold text-gray-800">Hatim</span>
-                <span class="text-gray-500 text-xs mt-1">Kur'an okuma</span>
+                <span class="font-semibold text-gray-800 dark:text-gray-100"><?php echo __('khatim'); ?></span>
+                <span class="text-gray-500 dark:text-gray-400 text-xs mt-1"><?php echo __('quran_reading'); ?></span>
             </a>
-            <a href="/kible" class="bg-white rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
-                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mb-3">
-                    <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href="/kible" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
+                <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                     </svg>
                 </div>
-                <span class="font-semibold text-gray-800">Kıble</span>
-                <span class="text-gray-500 text-xs mt-1">Kıble yönü</span>
+                <span class="font-semibold text-gray-800 dark:text-gray-100"><?php echo __('qibla'); ?></span>
+                <span class="text-gray-500 dark:text-gray-400 text-xs mt-1"><?php echo __('qibla_direction'); ?></span>
             </a>
-            <a href="/hadis" class="bg-white rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
+            <a href="/hadis" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-5 flex flex-col items-center justify-center hover:shadow-xl transition-shadow">
                 <div class="w-14 h-14 bg-gold-100 rounded-full flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                     </svg>
                 </div>
-                <span class="font-semibold text-gray-800">Hadis</span>
-                <span class="text-gray-500 text-xs mt-1">Peygamberimiz</span>
+                <span class="font-semibold text-gray-800 dark:text-gray-100"><?php echo __('hadith'); ?></span>
+                <span class="text-gray-500 dark:text-gray-400 text-xs mt-1"><?php echo __('hadiths'); ?></span>
             </a>
+        </div>
+    </div>
+
+    <!-- GPS Result Popup -->
+    <div x-show="gpsResult" x-transition.duration.200
+         class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display: none;">
+        <div class="fixed inset-0 bg-black/30" @click="gpsResult = ''"></div>
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 relative z-10 shadow-xl text-center">
+            <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Konum Bulundu</h3>
+            <p class="text-gray-500 text-sm mb-6" x-text="gpsResult"></p>
+            <button @click="gpsResult = ''"
+                    class="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-emerald-700 transition-colors">
+                Tamam
+            </button>
         </div>
     </div>
 </div>
@@ -280,34 +318,64 @@
         return d.getDate() + ' ' + MONTHS_TR[d.getMonth()] + ' ' + d.getFullYear() + ', ' + DAYS_TR[d.getDay()];
     }
 
+    function toAsciiKey(str) {
+        return (str || '').replace(/İ/g,'I').replace(/ı/g,'I').replace(/Ş/g,'S').replace(/ş/g,'S').replace(/Ç/g,'C').replace(/ç/g,'C').replace(/Ö/g,'O').replace(/ö/g,'O').replace(/Ü/g,'U').replace(/ü/g,'U').replace(/Ğ/g,'G').replace(/ğ/g,'G').toUpperCase();
+    }
+
     function dashboard() {
         return {
             currentDate: '',
-            searchQuery: '',
-            showCityList: false,
+            provinceList: [],
+            districtList: [],
+            selectedKey: '',
+            selectedDistrict: '',
             selectedCity: null,
             locationName: '',
-            filteredCities: [],
             todayTimes: [],
+            todayKerahat: [],
             nextPrayer: null,
+            nextPrayerInKerahat: false,
+            kerahatWarning: '',
             allPrayerData: [],
             loading: false,
-            searchTimeout: null,
+            gpsLoading: false,
+            gpsResult: '',
             countdownMinutes: '--',
             countdownProgress: 0,
             countdownInterval: null,
 
-            init() {
+            async init() {
                 this.updateDate();
                 setInterval(() => this.updateDate(), 60000);
 
-                const saved = localStorage.getItem('diyanet_location');
-                if (saved) {
-                    const loc = JSON.parse(saved);
-                    this.selectedCity = loc;
-                    this.searchQuery = loc.city + (loc.region !== loc.city ? ' / ' + loc.region : '');
-                    this.locationName = loc.city + ' / ' + loc.region;
-                    this.fetchPrayerTimes();
+                try {
+                    const res = await fetch('/data/turkey-locations.json');
+                    const data = await res.json();
+                    this.provinceList = Object.keys(data).map(k => ({
+                        key: k,
+                        name: data[k].name,
+                        districts: data[k].districts
+                    })).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+                } catch (e) {}
+
+                const saved = localStorage.getItem('huzur_location');
+                if (saved && this.provinceList.length > 0) {
+                    try {
+                        const loc = JSON.parse(saved);
+                        if (!loc.id) return;
+                        this.selectedKey = loc.key || '';
+                        const found = this.provinceList.find(p => p.key === this.selectedKey);
+                        if (found) {
+                            this.districtList = found.districts;
+                            this.districtList = [...this.districtList];
+                        }
+                        this.selectedCity = { id: loc.id, city: loc.name, region: loc.district };
+                        this.locationName = loc.name + ' / ' + loc.district;
+                        setTimeout(() => {
+                            this.selectedDistrict = loc.district || '';
+                            this.fetchPrayerTimes();
+                        }, 50);
+                    } catch (e) {}
                 }
             },
 
@@ -315,50 +383,122 @@
                 this.currentDate = formatDeviceDate(new Date());
             },
 
-            filterCities() {
-                clearTimeout(this.searchTimeout);
-                if (this.searchQuery.length < 2) {
-                    this.filteredCities = [];
-                    this.showCityList = false;
-                    return;
+            saveLocation() {
+                const found = this.selectedKey ? this.provinceList.find(p => p.key === this.selectedKey) : null;
+                if (this.selectedCity?.id) {
+                    localStorage.setItem('huzur_location', JSON.stringify({
+                        key: this.selectedKey,
+                        name: found?.name || this.selectedCity?.city || this.selectedKey,
+                        district: this.selectedDistrict,
+                        id: this.selectedCity.id
+                    }));
                 }
-                this.searchTimeout = setTimeout(() => {
-                    fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(this.searchQuery))
-                        .then(r => r.json())
-                        .then(data => {
-                            this.filteredCities = (data.data || []).map(c => ({
-                                id: c.id, country: c.country, city: c.city, region: c.region
-                            }));
-                            this.showCityList = this.filteredCities.length > 0;
-                        })
-                        .catch(() => { this.filteredCities = []; this.showCityList = false; });
-                }, 300);
             },
 
-            selectCity(city) {
-                this.selectedCity = city;
-                this.searchQuery = city.city + ' / ' + city.region;
-                this.locationName = city.city + ' / ' + city.region;
-                this.showCityList = false;
-                localStorage.setItem('diyanet_location', JSON.stringify(city));
-                this.fetchPrayerTimes();
+            onProvinceChange() {
+                this.selectedDistrict = '';
+                this.selectedCity = null;
+                this.todayTimes = [];
+                this.nextPrayer = null;
+                const found = this.provinceList.find(p => p.key === this.selectedKey);
+                this.districtList = found ? found.districts : [];
+                this.saveLocation();
+            },
+
+            async onDistrictChange() {
+                if (!this.selectedKey || !this.selectedDistrict) return;
+                this.loading = true;
+                const found = this.provinceList.find(p => p.key === this.selectedKey);
+                if (found) {
+                    try {
+                        const res = await fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(found.name + ' ' + this.selectedDistrict));
+                        const data = await res.json();
+                        if (data.data && data.data.length > 0) {
+                            const loc = data.data.find(d => toAsciiKey(d.city) === this.selectedKey) || data.data[0];
+                            this.selectedCity = loc;
+                            this.locationName = loc.city + ' / ' + (loc.region || this.selectedDistrict);
+                            this.saveLocation();
+                            this.fetchPrayerTimes();
+                            return;
+                        }
+                    } catch (e) {}
+                }
+                this.loading = false;
             },
 
             getGPSLocation() {
                 if (!navigator.geolocation) { alert('Konum desteği bulunamadı.'); return; }
+                this.gpsLoading = true;
+                this.gpsResult = '';
                 navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(pos.coords.latitude + ',' + pos.coords.longitude))
-                            .then(r => r.json())
-                            .then(data => { if (data.data && data.data.length > 0) this.selectCity(data.data[0]); })
-                            .catch(() => alert('Konum aranamadı.'));
+                    async (pos) => {
+                        try {
+                            const geoRes = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude + '&accept-language=tr', {
+                                headers: { 'User-Agent': 'HuzurVakti/1.0' }
+                            });
+                            const geoData = await geoRes.json();
+                            const addr = geoData.address || {};
+                            const city = addr.province || addr.city || addr.state || '';
+                            const district = addr.town || addr.city_district || addr.county || addr.village || '';
+                            if (!city) { this.gpsLoading = false; alert('Konum bulunamadı.'); return; }
+
+                            const key = toAsciiKey(city);
+                            const found = this.provinceList.find(p => p.key === key);
+                            if (!found) { this.gpsLoading = false; alert('Bu şehir listede bulunamadı.'); return; }
+
+                            this.selectedKey = key;
+                            this.districtList = found.districts;
+
+                            let ilce = '';
+                            if (district) {
+                                ilce = found.districts.find(d => toAsciiKey(d) === toAsciiKey(district))
+                                    || found.districts.find(d => toAsciiKey(d).includes(toAsciiKey(district)) || toAsciiKey(district).includes(toAsciiKey(d)))
+                                    || '';
+                            }
+                            this.selectedDistrict = ilce || (found.districts.length > 0 ? found.districts[0] : '');
+
+                            try {
+                                const searchRes = await fetch('/api/v1/diyanet/search?q=' + encodeURIComponent(found.name + ' ' + this.selectedDistrict));
+                                const searchData = await searchRes.json();
+                                if (searchData.data && searchData.data.length > 0) {
+                                    const loc = searchData.data.find(d => toAsciiKey(d.city) === key) || searchData.data[0];
+                                    this.selectedCity = loc;
+                                    this.locationName = loc.city + ' / ' + (loc.region || this.selectedDistrict);
+                                }
+                            } catch (e) {}
+
+                            localStorage.setItem('huzur_location', JSON.stringify({
+                                key: key,
+                                name: found.name,
+                                district: this.selectedDistrict,
+                                id: this.selectedCity?.id || 0
+                            }));
+
+                            this.fetchPrayerTimes();
+
+                            fetch('/api/v1/profile/location', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ city: found.name, district: this.selectedDistrict })
+                            }).catch(() => {});
+
+                            this.gpsLoading = false;
+                            this.gpsResult = found.name + ' / ' + this.selectedDistrict;
+                            setTimeout(() => { this.gpsResult = ''; }, 3000);
+                        } catch (e) {
+                            this.gpsLoading = false;
+                            alert('Konum alınamadı: ' + e.message);
+                        }
                     },
-                    () => alert('Konum izni reddedildi.')
+                    () => {
+                        this.gpsLoading = false;
+                        alert('Konum izni reddedildi.');
+                    }
                 );
             },
 
             fetchPrayerTimes() {
-                if (!this.selectedCity) return;
+                if (!this.selectedCity || !this.selectedCity.id) { this.loading = false; return; }
                 this.loading = true;
 
                 fetch('/api/v1/diyanet/prayertimes?location_id=' + this.selectedCity.id)
@@ -420,7 +560,103 @@
                 }
 
                 this.nextPrayer = next || null;
+
+                // Kerahat vakitlerini hesapla
+                this.todayKerahat = this.calculateKerahat(todayData);
+
+                // Check if next prayer is in kerahat
+                this.checkKerahatForNextPrayer();
+
                 this.startCountdown();
+            },
+
+            checkKerahatForNextPrayer() {
+                if (!this.nextPrayer || !this.todayKerahat.length) {
+                    this.nextPrayerInKerahat = false;
+                    this.kerahatWarning = '';
+                    return;
+                }
+
+                const nextPrayerTime = this.nextPrayer.time;
+                const [h, m] = nextPrayerTime.split(':').map(Number);
+                const nextPrayerMinutes = h * 60 + m;
+
+                for (const k of this.todayKerahat) {
+                    const [kh, km] = k.time.split(':').map(Number);
+                    const kerahatMinutes = kh * 60 + km;
+                    
+                    // Check if next prayer time is within ~30 minutes before kerahat
+                    // or if kerahat time is the next prayer itself
+                    if (kerahatMinutes >= nextPrayerMinutes && kerahatMinutes <= nextPrayerMinutes + 30) {
+                        this.nextPrayerInKerahat = true;
+                        this.kerahatWarning = k.name;
+                        return;
+                    }
+                    // Also check if the kerahat time IS the next prayer (e.g., sunrise = kerahat)
+                    if (kerahatMinutes === nextPrayerMinutes) {
+                        this.nextPrayerInKerahat = true;
+                        this.kerahatWarning = k.name;
+                        return;
+                    }
+                }
+                this.nextPrayerInKerahat = false;
+                this.kerahatWarning = '';
+            },
+
+            isNextPrayerInKerahat() {
+                return this.nextPrayerInKerahat;
+            },
+
+            getKerahatForNextPrayer() {
+                return this.kerahatWarning;
+            },
+
+            calculateKerahat(data) {
+                const kerahat = [];
+
+                // 1. Gunes dogusu (Israk) - Gunes + ~18 dk
+                if (data.sun) {
+                    const [h, m] = data.sun.split(':').map(Number);
+                    const sunriseMin = h * 60 + m;
+                    const ishrakMin = sunriseMin + 18;
+                    const ishrakH = Math.floor(ishrakMin / 60) % 24;
+                    const ishrakM = ishrakMin % 60;
+                    kerahat.push({
+                        name: 'Gunes Dogusu (Israk)',
+                        time: String(ishrakH).padStart(2,'0') + ':' + String(ishrakM).padStart(2,'0'),
+                        desc: 'Namaz kilmak kerahattir (gunes tam dogana kadar)'
+                    });
+                }
+
+                // 2. Gunes tam tepeden gecisi (Istiva) - Ogle - ~12 dk
+                if (data.dhuhr) {
+                    const [h, m] = data.dhuhr.split(':').map(Number);
+                    const dhuhrMin = h * 60 + m;
+                    const istivaMin = dhuhrMin - 12;
+                    const istivaH = Math.floor(istivaMin / 60) % 24;
+                    const istivaM = istivaMin % 60;
+                    kerahat.push({
+                        name: 'Gunes Tepeden Gecisi (Istiva)',
+                        time: String(istivaH).padStart(2,'0') + ':' + String(istivaM).padStart(2,'0'),
+                        desc: 'Namaz kilmak kerahattir (gol tam dikene kadar)'
+                    });
+                }
+
+                // 3. Gunes batisi (Aksam kerahat) - Aksam - ~18 dk
+                if (data.maghrib) {
+                    const [h, m] = data.maghrib.split(':').map(Number);
+                    const maghribMin = h * 60 + m;
+                    const kerahatMin = maghribMin - 18;
+                    const kerahatH = Math.floor(kerahatMin / 60) % 24;
+                    const kerahatM = kerahatMin % 60;
+                    kerahat.push({
+                        name: 'Gunes Batisi Yakini',
+                        time: String(kerahatH).padStart(2,'0') + ':' + String(kerahatM).padStart(2,'0'),
+                        desc: 'Namaz kilmak kerahattir (gunes batana kadar)'
+                    });
+                }
+
+                return kerahat;
             },
 
             startCountdown() {

@@ -288,3 +288,60 @@ if (!function_exists('truncate')) {
         return substr($text, 0, $length) . '...';
     }
 }
+
+if (!function_exists('__')) {
+    $translations = [];
+
+    function loadTranslations(string $lang): void
+    {
+        global $translations;
+        $file = ROOT_PATH . "/resources/lang/{$lang}.php";
+        if (file_exists($file)) {
+            $translations = require $file;
+        }
+    }
+
+    function getLang(): string
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        return $_SESSION['user']['language'] ?? 'tr';
+    }
+
+    function __(string $key, array $replace = []): string
+    {
+        global $translations;
+        $lang = getLang();
+
+        if (empty($translations)) {
+            loadTranslations($lang);
+        }
+
+        if (strpos($key, '.') !== false) {
+            $keys = explode('.', $key);
+            $value = $translations;
+            foreach ($keys as $k) {
+                if (is_array($value) && isset($value[$k])) {
+                    $value = $value[$k];
+                } else {
+                    $value = $key;
+                    break;
+                }
+            }
+            if (is_array($value)) {
+                $value = $key;
+            }
+        } else {
+            $value = $translations[$key] ?? $key;
+        }
+
+        if (!empty($replace)) {
+            foreach ($replace as $k => $v) {
+                $value = str_replace(":{$k}", $v, $value);
+            }
+        }
+
+        return $value;
+    }
+}

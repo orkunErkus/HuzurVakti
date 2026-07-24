@@ -98,28 +98,81 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .dark .bg-white {
-  background-color: var(--color-dark-bg-card) !important;
+  background-color: var(--color-dark-bg-card);
 }
 
 .dark .bg-gray-50 {
-  background-color: var(--color-dark-bg) !important;
+  background-color: var(--color-dark-bg);
 }
 
 .dark .text-gray-900 {
-  color: var(--color-dark-text) !important;
+  color: var(--color-dark-text);
 }
 
 .dark .text-gray-600,
 .dark .text-gray-500 {
-  color: var(--color-dark-text-muted) !important;
+  color: var(--color-dark-text-muted);
 }
 
-.dark .border-gray-200 {
-  border-color: var(--color-dark-border) !important;
+.dark .text-gray-700 {
+  color: var(--color-dark-text);
 }
+
+.dark .text-gray-800 {
+  color: #E5E7EB;
+}
+
+.dark .text-emerald-700,
+.dark .text-emerald-600 {
+  color: #34D399;
+}
+
+.dark select option {
+  background-color: #374151;
+  color: #F9FAFB;
+}
+
+.dark .bg-gray-100 {
+  background-color: #374151;
+}
+
+.dark .text-gray-400 {
+  color: #9CA3AF;
+}
+
+.dark .border-gray-200,
+.dark .border-gray-100 {
+  border-color: var(--color-dark-border);
+}
+
+.dark .bg-gray-200 {
+  background-color: #374151;
+}
+
+.dark .bg-emerald-100 {
+  background-color: #064E3B;
+}
+
+.dark .bg-blue-100 { background-color: #1E3A5F; }
+.dark .bg-amber-100 { background-color: #5C3D1A; }
+.dark .bg-purple-100 { background-color: #3B1F5E; }
+
+.dark .text-blue-700 { color: #60A5FA; }
+.dark .text-amber-700 { color: #FBBF24; }
+.dark .text-purple-700 { color: #C084FC; }
+
+.dark .bg-emerald-50 { background-color: #022C22; }
+.dark .bg-gold-50 { background-color: #2D2108; }
+.dark .bg-blue-50 { background-color: #0C1929; }
+.dark .bg-purple-50 { background-color: #1A0A2E; }
+
+.dark .text-gold-600,
+.dark .text-gold-500 { color: #FCD34D; }
+.dark .text-blue-600 { color: #60A5FA; }
+.dark .text-purple-600 { color: #C084FC; }
 
 .dark .shadow-lg {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
 }
 
 /* ========================================
@@ -482,6 +535,47 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
+/* ========================================
+   Swipe / Touch Navigasyon
+   ======================================== */
+
+/* Dokunmatik geri bildirim */
+.swipe-indicator {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 100;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.swipe-indicator-left {
+  left: 0;
+  background: linear-gradient(to right, var(--color-primary), transparent);
+}
+
+.swipe-indicator-right {
+  right: 0;
+  background: linear-gradient(to left, var(--color-primary), transparent);
+}
+
+/* Dokunmatik cihazlarda vurgulama engelleme */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kaydırma animasyonu sayfa geçişleri */
+@keyframes pageInFromRight {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pageInFromLeft {
+  from { transform: translateX(-100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 /* Hareket azaltma tercihi */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -536,4 +630,132 @@ h1, h2, h3, h4, h5, h6 {
 
 .rounded-full {
   border-radius: 9999px;
+}
+
+/* ========================================
+   Kuran Sayfası Bileşenleri
+   ======================================== */
+
+/* Scrollbar için özel stiller */
+.quran-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.quran-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quran-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* Sure listesi hover efektleri */
+.surah-item {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.surah-item::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--color-primary);
+  border-top: 2px solid var(--color-primary);
+  rotate: 45deg;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.surah-item:hover::after {
+  opacity: 1;
+  right: 0.75rem;
+}
+
+/* Tab geçişleri */
+.tab-indicator {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Karanlık mod düzeltmeleri */
+.dark input::placeholder {
+  color: rgba(167, 243, 208, 0.4);
+}
+
+/* Header gradient overlay */
+.header-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+}
+
+/* Stagger animation for surah list */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: staggerFadeIn 0.3s ease forwards;
+}
+
+@keyframes staggerFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sayaç rozetleri */
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Kart gölgelendirme */
+.card-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.03),
+    0 8px 24px rgba(0, 0, 0, 0.02);
+}
+
+.dark .card-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Sayfa kartı hover */
+.page-card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-card:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Cüz kartı animasyonu */
+.juz-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.juz-card:hover .juz-number {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(15, 122, 92, 0.3);
+}
+
+/* İslami desen için ek stiller */
+.islamic-pattern-bg {
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: 
+    linear-gradient(30deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%),
+    linear-gradient(30deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.05) 87.5%);
+  background-size: 40px 70px;
 }

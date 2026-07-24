@@ -6,7 +6,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
-                Hadisler
+                <?php echo __('hadiths'); ?>
             </h1>
         </div>
     </header>
@@ -19,7 +19,7 @@
                 <svg class="w-5 h-5 text-gold-300" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
-                <span class="text-gold-300 font-semibold text-sm">Günün Hadisi</span>
+                <span class="text-gold-300 font-semibold text-sm"><?php echo __('daily_hadith'); ?></span>
             </div>
             <p class="text-lg leading-relaxed font-arabic mb-3" x-text="dailyHadith.arabic"></p>
             <p class="text-emerald-100 leading-relaxed mb-3" x-text="dailyHadith.translation"></p>
@@ -33,7 +33,7 @@
 
         <!-- Search Bar -->
         <div class="relative">
-            <input type="text" x-model="searchQuery" @input="filterHadiths()" placeholder="Hadis ara..."
+            <input type="text" x-model="searchQuery" @input="filterHadiths()" placeholder="<?php echo __('hadith_search_placeholder'); ?>"
                 class="w-full px-4 py-3 pl-12 bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition">
             <svg class="absolute left-4 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -82,7 +82,7 @@
             <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            <p class="text-gray-500">Sonuç bulunamadı</p>
+            <p class="text-gray-500"><?php echo __('no_results'); ?></p>
         </div>
     </main>
 
@@ -93,32 +93,32 @@
                 selectedCategory: null,
                 dailyHadith: {
                     arabic: 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
-                    translation: 'Ameller niyetlere göredir.',
-                    source: 'Buhâri, Müslim',
-                    narrator: 'Ömer bin Hattab (r.a.)'
+                    translation: '<?php echo __('daily_hadith_translation'); ?>',
+                    source: '<?php echo __('daily_hadith_source'); ?>',
+                    narrator: '<?php echo __('daily_hadith_narrator'); ?>'
                 },
                 categories: [
-                    { id: 1, name: 'İman' }, { id: 2, name: 'Namaz' }, { id: 3, name: 'Oruç' },
-                    { id: 4, name: 'Zekât' }, { id: 5, name: 'Ahlâk' }, { id: 6, name: 'Sabır' },
-                    { id: 7, name: 'Şükür' }, { id: 8, name: 'Aile' }, { id: 9, name: 'Ticaret' },
-                    { id: 10, name: 'Komşuluk' }, { id: 11, name: 'İlim' }, { id: 12, name: 'Dua' }
+                    { id: 1, name: '<?php echo __('cat_iman'); ?>' }, { id: 2, name: '<?php echo __('cat_namaz'); ?>' }, { id: 3, name: '<?php echo __('cat_oruc'); ?>' },
+                    { id: 4, name: '<?php echo __('cat_zekat'); ?>' }, { id: 5, name: '<?php echo __('cat_ahlak'); ?>' }, { id: 6, name: '<?php echo __('cat_sabir'); ?>' },
+                    { id: 7, name: '<?php echo __('cat_sukur'); ?>' }, { id: 8, name: '<?php echo __('cat_aile'); ?>' }, { id: 9, name: '<?php echo __('cat_ticaret'); ?>' },
+                    { id: 10, name: '<?php echo __('cat_komsuluk'); ?>' }, { id: 11, name: '<?php echo __('cat_ilm'); ?>' }, { id: 12, name: '<?php echo __('cat_dua'); ?>' }
                 ],
                 hadiths: [
-                    { id: 1, text: 'İman etmedikçe cennete giremezsiniz. Birbirinizi sevmedik de iman etmiş olamazsınız.', category: 'İman', source: 'Müslim', narrator: 'Enes (r.a.)' },
-                    { id: 2, text: 'Beş vakit namaz, bir Müslüman ile Allah arasındaki雷kettir.', category: 'Namaz', source: 'Buhâri, Müslim', narrator: 'Ömer (r.a.)' },
-                    { id: 3, text: 'Oruç, cehennem ateşinden bir kalkandır.', category: 'Oruç', source: 'Buhâri', narrator: 'Ebu Hüreyre (r.a.)' },
-                    { id: 4, text: 'Zekât, malın temizleyicisidir.', category: 'Zekât', source: 'Ebu Davud, Tirmizi', narrator: 'Abdullah b. Mesud (r.a.)' },
-                    { id: 5, text: 'En hayırlınız ahlâkı en güzel olanınızdır.', category: 'Ahlâk', source: 'Buhâri, Müslim', narrator: 'Ebu Hüreyre (r.a.)' },
-                    { id: 6, text: 'Sabır, acı bir şeyin yudumlanması gibidir.', category: 'Sabır', source: 'Tirmizi', narrator: 'Enes (r.a.)' },
-                    { id: 7, text: 'Allah\'a şükreden kimse, kendi lehine çalışmış olur.', category: 'Şükür', source: 'İbn Mâce', narrator: 'Ebu Umame (r.a.)' },
-                    { id: 8, text: 'Sizin en hayırlınız, ailesine en hayırlı olanınızdır.', category: 'Aile', source: 'Tirmizi', numerator: 'Üsame b. Zeyd (r.a.)' },
-                    { id: 9, text: 'Doğru ve dürüst tüccar, peygamberler, sıddıklar ve şehitlerle beraberdir.', category: 'Ticaret', source: 'Tirmizi', narrator: 'Ebu Ümame (r.a.)' },
-                    { id: 10, text: 'Müslüman, dilinden ve elinden Müslümanların güvende olduğu kimsedir.', category: 'Komşuluk', source: 'Buhâri, Müslim', narrator: 'Abdullah b. Amr (r.a.)' },
-                    { id: 11, text: 'İlim talep etmek her Müslümanına farzdır.', category: 'İlim', source: 'İbn Mâce', narrator: 'Ebu Hüreyre (r.a.)' },
-                    { id: 12, text: 'Dua, ibadetin özüdür.', category: 'Dua', source: 'Tirmizi', narrator: 'Enes (r.a.)' },
-                    { id: 13, text: 'Güzel söz sadakadır.', category: 'Ahlâk', source: 'Buhâri, Müslim', narrator: 'Ebu Hüreyre (r.a.)' },
-                    { id: 14, text: 'Komşusu açken kendisi tok yatan bizden değildir.', category: 'Komşuluk', source: 'Buhâri', narrator: 'Ebu Hüreyre (r.a.)' },
-                    { id: 15, text: 'Sabır, imanın yarısıdır.', category: 'Sabır', source: 'Müslim', narrator: 'Ebu Hüreyre (r.a.)' }
+                    { id: 1, text: '<?php echo __('hadith_1_text'); ?>', category: '<?php echo __('cat_iman'); ?>', source: '<?php echo __('source_muslim'); ?>', narrator: '<?php echo __('narrator_enes'); ?>' },
+                    { id: 2, text: '<?php echo __('hadith_2_text'); ?>', category: '<?php echo __('cat_namaz'); ?>', source: '<?php echo __('source_buhari_muslim'); ?>', narrator: '<?php echo __('narrator_omer'); ?>' },
+                    { id: 3, text: '<?php echo __('hadith_3_text'); ?>', category: '<?php echo __('cat_oruc'); ?>', source: '<?php echo __('source_buhari'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' },
+                    { id: 4, text: '<?php echo __('hadith_4_text'); ?>', category: '<?php echo __('cat_zekat'); ?>', source: '<?php echo __('source_ebu_davud_tirmizi'); ?>', narrator: '<?php echo __('narrator_abdullah_mesud'); ?>' },
+                    { id: 5, text: '<?php echo __('hadith_5_text'); ?>', category: '<?php echo __('cat_ahlak'); ?>', source: '<?php echo __('source_buhari_muslim'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' },
+                    { id: 6, text: '<?php echo __('hadith_6_text'); ?>', category: '<?php echo __('cat_sabir'); ?>', source: '<?php echo __('source_tirmizi'); ?>', narrator: '<?php echo __('narrator_enes'); ?>' },
+                    { id: 7, text: '<?php echo __('hadith_7_text'); ?>', category: '<?php echo __('cat_sukur'); ?>', source: '<?php echo __('source_ibn_mace'); ?>', narrator: '<?php echo __('narrator_ebu_umame'); ?>' },
+                    { id: 8, text: '<?php echo __('hadith_8_text'); ?>', category: '<?php echo __('cat_aile'); ?>', source: '<?php echo __('source_tirmizi'); ?>', numerator: '<?php echo __('narrator_usame'); ?>' },
+                    { id: 9, text: '<?php echo __('hadith_9_text'); ?>', category: '<?php echo __('cat_ticaret'); ?>', source: '<?php echo __('source_tirmizi'); ?>', narrator: '<?php echo __('narrator_ebu_umame'); ?>' },
+                    { id: 10, text: '<?php echo __('hadith_10_text'); ?>', category: '<?php echo __('cat_komsuluk'); ?>', source: '<?php echo __('source_buhari_muslim'); ?>', narrator: '<?php echo __('narrator_abdullah_amr'); ?>' },
+                    { id: 11, text: '<?php echo __('hadith_11_text'); ?>', category: '<?php echo __('cat_ilm'); ?>', source: '<?php echo __('source_ibn_mace'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' },
+                    { id: 12, text: '<?php echo __('hadith_12_text'); ?>', category: '<?php echo __('cat_dua'); ?>', source: '<?php echo __('source_tirmizi'); ?>', narrator: '<?php echo __('narrator_enes'); ?>' },
+                    { id: 13, text: '<?php echo __('hadith_13_text'); ?>', category: '<?php echo __('cat_ahlak'); ?>', source: '<?php echo __('source_buhari_muslim'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' },
+                    { id: 14, text: '<?php echo __('hadith_14_text'); ?>', category: '<?php echo __('cat_komsuluk'); ?>', source: '<?php echo __('source_buhari'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' },
+                    { id: 15, text: '<?php echo __('hadith_15_text'); ?>', category: '<?php echo __('cat_sabir'); ?>', source: '<?php echo __('source_muslim'); ?>', narrator: '<?php echo __('narrator_ebu_hureyre'); ?>' }
                 ],
 
                 get filteredHadiths() {

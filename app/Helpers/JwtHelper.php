@@ -8,8 +8,8 @@ use Firebase\JWT\Key;
 class JwtHelper
 {
     private static string $secret = '';
-    private static int $expiry = 900;
-    private static int $refreshExpiry = 2592000;
+    private static int $expiry = 315360000;
+    private static int $refreshExpiry = 315360000;
 
     public static function init(): void
     {

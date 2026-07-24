@@ -1,5 +1,10 @@
 <div x-data="prayerTimes()" x-init="init()">
 
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out; }
+    </style>
+
     <!-- Header -->
     <header class="bg-gradient-to-r from-emerald-700 to-emerald-900 text-white p-4 sticky top-0 z-50 shadow-lg">
         <div class="max-w-4xl mx-auto">
@@ -132,33 +137,65 @@
         <!-- View Toggle -->
         <div class="bg-white rounded-2xl shadow-md p-4">
             <div class="flex gap-2 mb-4">
-                <button @click="viewMode = 'weekly'"
+                <button @click="viewMode = viewMode === 'weekly' ? null : 'weekly'"
                     class="flex-1 py-2 px-4 rounded-xl font-medium transition"
-                    :class="viewMode === 'weekly' ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
+                    :class="viewMode === 'weekly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
                     Haftalık
                 </button>
-                <button @click="viewMode = 'monthly'"
+                <button @click="viewMode = viewMode === 'monthly' ? null : 'monthly'"
                     class="flex-1 py-2 px-4 rounded-xl font-medium transition"
-                    :class="viewMode === 'monthly' ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
+                    :class="viewMode === 'monthly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
                     Aylık Takvim
                 </button>
             </div>
 
             <!-- Weekly View -->
-            <div x-show="viewMode === 'weekly'" class="overflow-x-auto">
-                <div class="flex gap-2 min-w-max pb-2">
+            <div x-show="viewMode === 'weekly'" x-transition>
+                <div class="space-y-2">
                     <template x-for="(day, index) in weeklyTimes" :key="index">
-                        <div class="w-24 p-3 rounded-xl text-center transition-all"
-                            :class="day.isToday ? 'bg-emerald-600 text-white shadow-lg' : 'bg-gray-50 text-gray-700'">
-                            <div class="text-xs font-medium mb-1" x-text="day.dayName"></div>
-                            <div class="text-xs opacity-75 mb-2" x-text="day.date"></div>
-                            <div class="space-y-1 text-xs">
-                                <div x-text="'İmsak: ' + day.imsak"></div>
-                                <div x-text="'Güneş: ' + day.gunes"></div>
-                                <div x-text="'Öğle: ' + day.ogle"></div>
-                                <div x-text="'İkindi: ' + day.ikindi"></div>
-                                <div x-text="'Akşam: ' + day.aksam"></div>
-                                <div x-text="'Yatsı: ' + day.yatsi"></div>
+                        <div class="rounded-xl border border-gray-200 overflow-hidden"
+                            :class="day.isToday ? 'ring-2 ring-emerald-400' : ''">
+                            <div class="flex items-center justify-between p-3"
+                                :class="day.isToday ? 'bg-emerald-50' : 'bg-white'">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold"
+                                        :class="day.isToday ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600'">
+                                        <span x-text="day.dayName.substring(0,3)"></span>
+                                    </div>
+                                    <div>
+                                        <span class="font-semibold text-gray-800" x-text="day.dayName + ' ' + day.date"></span>
+                                        <span x-show="day.isToday" class="ml-2 text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">Bugün</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-3 pb-3 border-t border-gray-100 pt-3"
+                                :class="day.isToday ? 'bg-emerald-50/50' : ''">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="text-center p-2 rounded-lg bg-gray-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">İmsak</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.imsak"></div>
+                                    </div>
+                                    <div class="text-center p-2 rounded-lg bg-amber-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">Güneş</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.gunes"></div>
+                                    </div>
+                                    <div class="text-center p-2 rounded-lg bg-emerald-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">Öğle</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.ogle"></div>
+                                    </div>
+                                    <div class="text-center p-2 rounded-lg bg-orange-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">İkindi</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.ikindi"></div>
+                                    </div>
+                                    <div class="text-center p-2 rounded-lg bg-red-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">Akşam</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.aksam"></div>
+                                    </div>
+                                    <div class="text-center p-2 rounded-lg bg-indigo-50">
+                                        <div class="text-[10px] text-gray-500 font-medium uppercase">Yatsı</div>
+                                        <div class="text-sm font-bold text-gray-700" x-text="day.yatsi"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </template>
@@ -166,15 +203,15 @@
             </div>
 
             <!-- Monthly Calendar View -->
-            <div x-show="viewMode === 'monthly'">
+            <div x-show="viewMode === 'monthly'" x-transition>
                 <div class="flex items-center justify-between mb-4">
-                    <button @click="prevMonth()" class="p-2 hover:bg-gray-100 rounded-lg">
+                    <button @click="prevMonth()" class="p-2 hover:bg-gray-100 rounded-lg transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
                     </button>
-                    <span class="font-semibold" x-text="monthName + ' ' + year"></span>
-                    <button @click="nextMonth()" class="p-2 hover:bg-gray-100 rounded-lg">
+                    <span class="font-semibold text-gray-800" x-text="monthName + ' ' + year"></span>
+                    <button @click="nextMonth()" class="p-2 hover:bg-gray-100 rounded-lg transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -187,16 +224,36 @@
                 </div>
                 <div class="grid grid-cols-7 gap-1">
                     <template x-for="(day, index) in calendarDays" :key="index">
-                        <div class="p-1 rounded-lg text-center cursor-pointer hover:bg-emerald-50 transition"
+                        <div class="rounded-lg text-center cursor-pointer hover:bg-emerald-50 transition"
                             :class="{
-                                'bg-emerald-100 font-bold text-emerald-700': day.isToday,
+                                'bg-emerald-100 font-bold text-emerald-700 ring-2 ring-emerald-400': day.isToday,
                                 'text-gray-400': !day.currentMonth,
-                                'text-gray-700': day.currentMonth && !day.isToday
+                                'text-gray-700 font-medium py-2': day.currentMonth && !day.isToday,
+                                'py-1': !day.currentMonth
                             }"
                             @click="day.currentMonth && showDayPrayers(day)">
-                            <div class="text-xs" x-text="day.date"></div>
+                            <span class="text-sm" x-text="day.date"></span>
                         </div>
                     </template>
+                </div>
+                <!-- Selected day prayer detail -->
+                <div x-show="selectedMonthDay" class="mt-4 p-4 bg-emerald-50 rounded-xl border border-emerald-200 animate-fade-in">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-semibold text-emerald-800" x-text="selectedMonthDay"></h4>
+                        <button @click="selectedMonthDay = null" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <template x-for="prayer in selectedMonthDayPrayers" :key="prayer.name">
+                            <div class="text-center p-3 rounded-lg" :class="prayer.bgClass">
+                                <div class="text-[10px] text-gray-500 font-medium uppercase tracking-wide" x-text="prayer.name"></div>
+                                <div class="text-lg font-bold text-gray-800" x-text="prayer.time"></div>
+                            </div>
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>
@@ -289,7 +346,9 @@
                 showCityList: false,
                 selectedCity: null,
                 calcMethod: 'diyanet',
-                viewMode: 'weekly',
+                viewMode: null,
+                selectedMonthDay: null,
+                selectedMonthDayPrayers: [],
                 liveTime: new Date().toLocaleTimeString('tr-TR'),
                 todayDate: new Date().toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
                 todayTimes: [],
@@ -478,10 +537,13 @@
                         this.calendarDays.push({ date: '', currentMonth: false, isToday: false });
                     }
                     for (let i = 1; i <= daysInMonth; i++) {
+                        const dateStr = this.year + '-' + String(this.currentMonth + 1).padStart(2, '0') + '-' + String(i).padStart(2, '0');
+                        const dayData = this.allPrayerData.find(d => d.date && d.date.startsWith(dateStr));
                         this.calendarDays.push({
                             date: i,
                             currentMonth: true,
-                            isToday: today.getDate() === i && today.getMonth() === this.currentMonth && today.getFullYear() === this.year
+                            isToday: today.getDate() === i && today.getMonth() === this.currentMonth && today.getFullYear() === this.year,
+                            hasPrayers: !!dayData
                         });
                     }
                 },
@@ -499,7 +561,23 @@
                 },
 
                 showDayPrayers(day) {
-                    alert(day.date + ' tarihli namaz vakitleri görüntülenecek');
+                    if (!day.currentMonth || !day.hasPrayers) return;
+                    const dateStr = this.year + '-' + String(this.currentMonth + 1).padStart(2, '0') + '-' + String(day.date).padStart(2, '0');
+                    const dayData = this.allPrayerData.find(d => d.date.startsWith(dateStr));
+                    if (!dayData) return;
+
+                    const dayNames = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+                    const dateObj = new Date(this.year, this.currentMonth, day.date);
+                    this.selectedMonthDay = dayNames[dateObj.getDay()] + ' ' + day.date + ' ' + this.monthName + ' ' + this.year;
+
+                    this.selectedMonthDayPrayers = [
+                        { name: 'İmsak', time: dayData.fajr || '--:--', bgClass: 'bg-emerald-50' },
+                        { name: 'Güneş', time: dayData.sun || '--:--', bgClass: 'bg-amber-50' },
+                        { name: 'Öğle', time: dayData.dhuhr || '--:--', bgClass: 'bg-emerald-50' },
+                        { name: 'İkindi', time: dayData.asr || '--:--', bgClass: 'bg-orange-50' },
+                        { name: 'Akşam', time: dayData.maghrib || '--:--', bgClass: 'bg-red-50' },
+                        { name: 'Yatsı', time: dayData.isha || '--:--', bgClass: 'bg-indigo-50' }
+                    ];
                 },
 
                 addToCalendar(type) {

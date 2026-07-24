@@ -163,6 +163,11 @@ Write-Host "  + .env.example" -ForegroundColor Gray
 $htaccess = @"
 RewriteEngine On
 
+# Return 404 for missing static assets instead of routing to PHP
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json|webp)$ [NC]
+RewriteRule .* - [R=404,L]
+
 # Handle Front Controller
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f

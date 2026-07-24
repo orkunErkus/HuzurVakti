@@ -10,7 +10,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <h1 class="text-lg font-bold text-gray-800 dark:text-white">Hesap Güvenliği</h1>
+            <h1 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('account_security'); ?></h1>
         </div>
     </div>
 
@@ -34,7 +34,7 @@
 
                 <!-- Current Password -->
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Mevcut Şifre</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"><?php echo __('current_password'); ?></label>
                     <input type="password" name="current_password" required
                            class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                            placeholder="Mevcut şifrenizi girin"/>
@@ -42,7 +42,7 @@
 
                 <!-- New Password -->
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Yeni Şifre</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"><?php echo __('new_password'); ?></label>
                     <input type="password" name="new_password" required minlength="8"
                            class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                            placeholder="En az 8 karakter"/>
@@ -50,7 +50,7 @@
 
                 <!-- Confirm Password -->
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Şifre Tekrar</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"><?php echo __('confirm_password'); ?></label>
                     <input type="password" name="confirm_password" required minlength="8"
                            class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                            placeholder="Yeni şifrenizi tekrar girin"/>
@@ -66,7 +66,7 @@
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    <span x-text="saving ? 'Güncelleniyor...' : 'Şifreyi Güncelle'"></span>
+                    <span x-text="saving ? '<?php echo __('loading'); ?>' : '<?php echo __('save'); ?>'"></span>
                 </button>
             </div>
 
@@ -74,10 +74,10 @@
 
         <!-- Danger Zone -->
         <div class="mt-12 border border-red-200 dark:border-red-900 rounded-2xl p-4">
-            <h3 class="font-bold text-red-600 dark:text-red-400 text-sm mb-2">Tehlikeli Bölge</h3>
-            <p class="text-gray-500 dark:text-gray-400 text-xs mb-4">Hesabınızı silmek geri alınamaz.</p>
+            <h3 class="font-bold text-red-600 dark:text-red-400 text-sm mb-2"><?php echo __('danger_zone'); ?></h3>
+            <p class="text-gray-500 dark:text-gray-400 text-xs mb-4"><?php echo __('delete_account_warning'); ?></p>
             <button class="w-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 py-2 rounded-xl font-semibold text-sm hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors">
-                Hesabımı Sil
+                <?php echo __('delete_account'); ?>
             </button>
         </div>
 

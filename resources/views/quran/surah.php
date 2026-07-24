@@ -270,7 +270,7 @@
 
     function quranSurah(config) {
         return {
-            fontSize: 20,
+            fontSize: parseInt(localStorage.getItem('font_size')) || 20,
             theme: localStorage.getItem('quranTheme') || 'light',
             showSettings: false,
             showTranslit: true,

@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8" x-data="forgotPasswordForm()">
+<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-gray-50 dark:bg-gray-900" x-data="forgotPasswordForm()">
 
     <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
         <!-- Logo & Title -->

@@ -10,7 +10,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <h1 class="text-lg font-bold text-gray-800 dark:text-white">Gizlilik</h1>
+            <h1 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('privacy'); ?></h1>
         </div>
     </div>
 
@@ -27,8 +27,8 @@
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Profil Görünürlüğü</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Profilinizi kimler görebilir</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('show_profile'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('privacy_settings'); ?></span>
                         </div>
                     </div>
                     <label class="relative inline-flex cursor-pointer">
@@ -48,8 +48,8 @@
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Okuma İlerlemesi</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Kur'an okuma ilerlemeniz görünsün mü?</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('reading_history'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('reading_history'); ?></span>
                         </div>
                     </div>
                     <label class="relative inline-flex cursor-pointer">
@@ -69,8 +69,8 @@
                             </svg>
                         </div>
                         <div>
-                            <span class="font-medium text-gray-800 dark:text-white text-sm block">Son Aktiflik</span>
-                            <span class="text-xs text-gray-500 dark:text-gray-400">Son görülme zamanınız görünsün mü?</span>
+                            <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('show_activity'); ?></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('show_activity'); ?></span>
                         </div>
                     </div>
                     <label class="relative inline-flex cursor-pointer">
@@ -89,8 +89,8 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="font-medium text-gray-800 dark:text-white text-sm block">Veri Toplama</span>
-                        <span class="text-xs text-gray-500 dark:text-gray-400">Uygulama geliştirme için anonim veri toplama</span>
+                        <span class="font-medium text-gray-800 dark:text-white text-sm block"><?php echo __('show_online'); ?></span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo __('show_online'); ?></span>
                     </div>
                 </div>
                 <p class="text-xs text-gray-400 dark:text-gray-500 mt-3 ml-13">
@@ -103,7 +103,7 @@
         <!-- Save Button -->
         <div class="mt-8">
             <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-sm transition-colors">
-                Kaydet
+                <?php echo __('save'); ?>
             </button>
         </div>
     </div>

@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8" x-data="registerForm()">
+<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-gray-50 dark:bg-gray-900" x-data="registerForm()">
 
     <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
         <!-- Logo & Title -->
@@ -8,14 +8,14 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
             </div>
-            <h1 class="text-3xl font-bold text-emerald-800">Huzur Vakti</h1>
-            <p class="text-emerald-600 mt-1">Huzurlu bir gün için</p>
+            <h1 class="text-3xl font-bold text-emerald-800"><?php echo __('app_name'); ?></h1>
+            <p class="text-emerald-600 mt-1"><?php echo __('peaceful_day_tagline'); ?></p>
         </div>
 
         <!-- Register Card -->
         <div class="w-full max-w-md">
-            <div class="bg-white rounded-2xl shadow-xl p-8">
-                <h2 class="text-2xl font-semibold text-gray-800 text-center mb-6">Kayıt Ol</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 bg-white dark:bg-gray-800">
+                <h2 class="text-2xl font-semibold text-gray-800 text-center mb-6"><?php echo __('register'); ?></h2>
 
                 <!-- Error Display -->
                 <?php if(isset($errors) && !empty($errors)): ?>
@@ -35,7 +35,7 @@
 
                     <!-- Full Name -->
                     <div class="mb-4">
-                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Ad Soyad</label>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2"><?php echo __('full_name'); ?></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,7 +48,7 @@
                                 name="full_name"
                                 required
                                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                                placeholder="Adınız Soyadınız"
+                                placeholder="<?php echo __('full_name_placeholder'); ?>"
                                 x-model="name"
                             >
                         </div>
@@ -56,7 +56,7 @@
 
                     <!-- Email -->
                     <div class="mb-4">
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-posta Adresi</label>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2"><?php echo __('email'); ?></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,20 +69,20 @@
                                 name="email"
                                 required
                                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                                placeholder="ornek@email.com"
+                                placeholder="<?php echo __('email_placeholder'); ?>"
                                 x-model="email"
                             >
                         </div>
                         <template x-if="email && !email.includes('@')">
-                            <p class="mt-1 text-sm text-red-500">Geçerli bir e-posta adresi giriniz</p>
+                            <p class="mt-1 text-sm text-red-500"><?php echo __('enter_valid_email'); ?></p>
                         </template>
                     </div>
 
                     <!-- Phone (Optional) -->
                     <div class="mb-4">
                         <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
-                            Telefon Numarası
-                            <span class="text-gray-400 text-xs">(İsteğe bağlı)</span>
+                            <?php echo __('phone'); ?>
+                            <span class="text-gray-400 text-xs"><?php echo __('optional'); ?></span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -103,7 +103,7 @@
 
                     <!-- Password -->
                     <div class="mb-4">
-                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Şifre</label>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2"><?php echo __('password'); ?></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@
                                 required
                                 minlength="8"
                                 class="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                                placeholder="••••••••"
+                                placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
                                 x-model="password"
                             >
                             <button
@@ -147,7 +147,7 @@
 
                     <!-- Password Confirmation -->
                     <div class="mb-4">
-                        <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Şifre Tekrar</label>
+                        <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2"><?php echo __('confirm_password'); ?></label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,15 +161,15 @@
                                 required
                                 minlength="8"
                                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                                placeholder="••••••••"
+                                placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
                                 x-model="passwordConfirmation"
                             >
                         </div>
                         <template x-if="passwordConfirmation && password !== passwordConfirmation">
-                            <p class="mt-1 text-sm text-red-500">Şifreler eşleşmiyor</p>
+                            <p class="mt-1 text-sm text-red-500"><?php echo __('passwords_not_match'); ?></p>
                         </template>
                         <template x-if="passwordConfirmation && password === passwordConfirmation && password.length >= 8">
-                            <p class="mt-1 text-sm text-emerald-500">Şifreler eşleşiyor</p>
+                            <p class="mt-1 text-sm text-emerald-500"><?php echo __('passwords_match'); ?></p>
                         </template>
                     </div>
 
@@ -184,8 +184,8 @@
                                 x-model="terms"
                             >
                             <span class="ml-2 text-sm text-gray-600">
-                                <a href="/kullanim-kosullari" class="text-emerald-600 hover:text-emerald-700 font-medium">Kullanım Koşulları</a>'nı ve
-                                <a href="/gizlilik-politikasi" class="text-emerald-600 hover:text-emerald-700 font-medium">Gizlilik Politikası</a>'nı kabul ediyorum.
+                                <a href="/kullanim-kosullari" class="text-emerald-600 hover:text-emerald-700 font-medium"><?php echo __('terms_of_use'); ?></a>'nı ve
+                                <a href="/gizlilik-politikasi" class="text-emerald-600 hover:text-emerald-700 font-medium"><?php echo __('privacy_policy'); ?></a> <?php echo __('i_accept'); ?>
                             </span>
                         </label>
                     </div>
@@ -201,7 +201,7 @@
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        <span x-text="loading ? 'Kayıt yapılıyor...' : 'Kayıt Ol'"></span>
+                        <span x-text="loading ? '<?php echo __('registering'); ?>' : '<?php echo __('register_button'); ?>'"></span>
                     </button>
                 </form>
 
@@ -211,14 +211,14 @@
                         <div class="w-full border-t border-gray-200"></div>
                     </div>
                     <div class="relative flex justify-center text-sm">
-                        <span class="px-2 bg-white text-gray-500">veya</span>
+                        <span class="px-2 bg-white text-gray-500"><?php echo __('or'); ?></span>
                     </div>
                 </div>
 
                 <!-- Login Link -->
                 <p class="text-center text-gray-600">
-                    Zaten hesabın var mı?
-                    <a href="/giris" class="text-emerald-600 hover:text-emerald-700 font-semibold">Giriş Yap</a>
+                    <?php echo __('already_have_account'); ?>
+                    <a href="/giris" class="text-emerald-600 hover:text-emerald-700 font-semibold"><?php echo __('login'); ?></a>
                 </p>
             </div>
         </div>

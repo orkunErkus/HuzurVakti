@@ -37,7 +37,7 @@ $readingStreak = 0;
     <div class="bg-emerald-600 text-white px-4 pt-6 pb-8 rounded-b-3xl shadow-lg">
         <div class="max-w-lg mx-auto">
             <div class="flex items-center justify-between mb-4">
-                <h1 class="text-2xl font-bold">Hatim Takip</h1>
+                <h1 class="text-2xl font-bold"><?php echo __('khatim_tracking'); ?></h1>
                 <button
                     @click="showNewHatimModal = true"
                     class="bg-white text-emerald-600 px-4 py-2 rounded-xl font-semibold text-sm hover:bg-emerald-50 transition-colors flex items-center gap-2"
@@ -45,7 +45,7 @@ $readingStreak = 0;
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                    Yeni Hatim
+                    <?php echo __('new_khatim'); ?>
                 </button>
             </div>
 
@@ -53,11 +53,11 @@ $readingStreak = 0;
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
                     <div class="text-2xl font-bold"><?php echo e($totalCompleted ?? 0); ?></div>
-                    <div class="text-emerald-100 text-xs mt-1">Tamamlanan Hatim</div>
+                    <div class="text-emerald-100 text-xs mt-1"><?php echo __('completed_khatim'); ?></div>
                 </div>
                 <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
                     <div class="text-2xl font-bold"><?php echo e($readingStreak ?? 0); ?></div>
-                    <div class="text-emerald-100 text-xs mt-1">Günlük Seri (Gun)</div>
+                    <div class="text-emerald-100 text-xs mt-1"><?php echo __('daily_streak_days'); ?></div>
                 </div>
             </div>
         </div>
@@ -68,9 +68,9 @@ $readingStreak = 0;
         <!-- Active Hatims -->
         <section class="mb-8">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-bold text-gray-800 dark:text-white">Aktif Hatimler</h2>
+                <h2 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('active_hatims'); ?></h2>
                 <span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
-                    <?php echo e(count($activeHatims)); ?> Aktif
+                    <?php echo e(count($activeHatims)); ?> <?php echo __('active'); ?>
                 </span>
             </div>
 
@@ -86,18 +86,18 @@ $readingStreak = 0;
                                             <?php echo e($hatim['title'] ?? 'Hatim'); ?>
                                         </h3>
                                         <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">
-                                            Başlangıç: <?php echo e($hatim['start_date'] ?? ''); ?>
+                                            <?php echo __('start_date'); ?>: <?php echo e($hatim['start_date'] ?? ''); ?>
                                         </p>
                                     </div>
                                     <div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">
-                                        <?php echo e(($hatim['completed_juz'] ?? 0) . '/' . ($hatim['target_juz'] ?? 30)); ?> Cüz
+                                        <?php echo e(($hatim['completed_juz'] ?? 0) . '/' . ($hatim['target_juz'] ?? 30)); ?> <?php echo __('juz'); ?>
                                     </div>
                                 </div>
 
                                 <!-- Progress Bar -->
                                 <div class="mb-3">
                                     <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1">
-                                        <span>İlerleme</span>
+                                        <span><?php echo __('progress'); ?></span>
                                         <span><?php echo e($hatim['progress_percentage'] ?? 0); ?>%</span>
                                     </div>
                                     <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
@@ -135,9 +135,9 @@ $readingStreak = 0;
                                         x-model="selectedCuz"
                                         class="flex-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm rounded-xl px-3 py-2 border-0 focus:ring-2 focus:ring-emerald-500"
                                     >
-                                        <option value="">Cüz seçin...</option>
+                                        <option value=""><?php echo __('select_juz'); ?>...</option>
                                         <?php for($i = 1; $i <= 30; $i++): ?>
-                                            <option value="<?php echo e($i); ?>">Cüz <?php echo e($i); ?></option>
+                                            <option value="<?php echo e($i); ?>"><?php echo __('juz'); ?> <?php echo e($i); ?></option>
                                         <?php endfor; ?>
                                     </select>
                                     <button
@@ -145,7 +145,7 @@ $readingStreak = 0;
                                         :disabled="!selectedCuz"
                                         class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:dark:bg-gray-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors"
                                     >
-                                        Okundu İşaretle
+                                        <?php echo __('mark_as_read'); ?>
                                     </button>
                                 </div>
                             </div>
@@ -182,13 +182,13 @@ $readingStreak = 0;
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
                     </div>
-                    <h3 class="font-bold text-gray-800 dark:text-white mb-2">Aktif Hatim Yok</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Yeni bir hatim başlatarak okumaya başlayın</p>
+                    <h3 class="font-bold text-gray-800 dark:text-white mb-2"><?php echo __('no_active_khatim'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4"><?php echo __('start_new_khatim_message'); ?></p>
                     <button
                         @click="showNewHatimModal = true"
                         class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-xl text-sm font-semibold transition-colors"
                     >
-                        Yeni Hatim Oluştur
+                        <?php echo __('create_new_khatim'); ?>
                     </button>
                 </div>
             <?php endif; ?>
@@ -197,9 +197,9 @@ $readingStreak = 0;
         <!-- Completed Hatims -->
         <section class="mb-8">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-bold text-gray-800 dark:text-white">Tamamlanan Hatimler</h2>
+                <h2 class="text-lg font-bold text-gray-800 dark:text-white"><?php echo __('completed_hatims'); ?></h2>
                 <span class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-semibold px-3 py-1 rounded-full">
-                    <?php echo e(count($completedHatims)); ?> Tamamlandı
+                    <?php echo e(count($completedHatims)); ?> <?php echo __('completed'); ?>
                 </span>
             </div>
 
@@ -218,7 +218,7 @@ $readingStreak = 0;
                                         <?php echo e($hatim['title'] ?? 'Tamamlanan Hatim'); ?>
                                     </h3>
                                     <p class="text-gray-500 dark:text-gray-400 text-xs">
-                                        Tamamlanma: <?php echo e($hatim['completed_date'] ?? ''); ?>
+                                        <?php echo __('completion_date'); ?>: <?php echo e($hatim['completed_date'] ?? ''); ?>
                                     </p>
                                 </div>
                                 <div class="text-right">
@@ -231,7 +231,7 @@ $readingStreak = 0;
                 </div>
             <?php else: ?>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center shadow-sm">
-                    <p class="text-gray-500 dark:text-gray-400 text-sm">Henüz tamamlanan hatim bulunmuyor</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm"><?php echo __('no_completed_khatim_yet'); ?></p>
                 </div>
             <?php endif; ?>
         </section>
@@ -252,36 +252,36 @@ $readingStreak = 0;
         <div class="fixed inset-0 bg-black/50" @click="showNewHatimModal = false"></div>
         <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md p-6 relative z-10 shadow-2xl">
             <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mb-4"></div>
-            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4">Yeni Hatim Oluştur</h3>
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4"><?php echo __('create_new_khatim'); ?></h3>
 
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Hatim Adı</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1"><?php echo __('khatim_name'); ?></label>
                     <input
                         x-model="newHatim.title"
                         type="text"
-                        placeholder="Örn: Aile Hatmi"
+                        placeholder="<?php echo __('example_family_khatim'); ?>"
                         class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                     />
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Kategori</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1"><?php echo __('category'); ?></label>
                     <select
                         x-model="newHatim.category"
                         class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500"
                     >
-                        <option value="personal">Kişisel</option>
-                        <option value="family">Aile</option>
-                        <option value="deceased">Merhum/Merhume</option>
-                        <option value="special">Özel Niyet</option>
+                        <option value="personal"><?php echo __('personal'); ?></option>
+                        <option value="family"><?php echo __('family'); ?></option>
+                        <option value="deceased"><?php echo __('deceased'); ?></option>
+                        <option value="special"><?php echo __('special_intention'); ?></option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Niyet</label>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1"><?php echo __('intention'); ?></label>
                     <textarea
                         x-model="newHatim.niyet"
                         rows="3"
-                        placeholder="Niyetinizi yazın..."
+                        placeholder="<?php echo __('write_your_intention'); ?>..."
                         class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl px-4 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500 resize-none"
                     ></textarea>
                 </div>
@@ -292,13 +292,13 @@ $readingStreak = 0;
                     @click="showNewHatimModal = false"
                     class="flex-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-xl font-semibold text-sm hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                 >
-                    İptal
+                    <?php echo __('cancel'); ?>
                 </button>
                 <button
                     @click="createHatim()"
                     class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm transition-colors"
                 >
-                    Oluştur
+                    <?php echo __('create'); ?>
                 </button>
             </div>
         </div>
@@ -336,13 +336,13 @@ function khatimApp() {
                 });
                 const data = await res.json();
                 if (data.success) {
-                    this.showToast('Cüz işaretlendi!');
+                    this.showToast('<?php echo __('juz_marked'); ?>');
                     setTimeout(() => location.reload(), 800);
                 } else {
-                    this.showToast(data.message || 'İşlem başarısız', 'error');
+                    this.showToast(data.message || '<?php echo __('operation_failed'); ?>', 'error');
                 }
             } catch (e) {
-                this.showToast('Bağlantı hatası', 'error');
+                this.showToast('<?php echo __('connection_error'); ?>', 'error');
             }
             this.selectedCuz = '';
         },
@@ -358,13 +358,13 @@ function khatimApp() {
                 });
                 const data = await res.json();
                 if (data.success) {
-                    this.showToast('Cüz işaretlendi!');
+                    this.showToast('<?php echo __('juz_marked'); ?>');
                     setTimeout(() => location.reload(), 800);
                 } else {
-                    this.showToast(data.message || 'İşlem başarısız', 'error');
+                    this.showToast(data.message || '<?php echo __('operation_failed'); ?>', 'error');
                 }
             } catch (e) {
-                this.showToast('Bağlantı hatası', 'error');
+                this.showToast('<?php echo __('connection_error'); ?>', 'error');
             }
         },
         async createHatim() {
@@ -381,15 +381,15 @@ function khatimApp() {
                 });
                 const data = await res.json();
                 if (data.success) {
-                    this.showToast('Hatim oluşturuldu!');
+                    this.showToast('<?php echo __('khatim_created'); ?>');
                     this.showNewHatimModal = false;
                     this.newHatim = { title: '', category: 'personal', niyet: '' };
                     setTimeout(() => location.reload(), 800);
                 } else {
-                    this.showToast(data.message || 'Oluşturulamadı', 'error');
+                    this.showToast(data.message || '<?php echo __('could_not_create'); ?>', 'error');
                 }
             } catch (e) {
-                this.showToast('Bağlantı hatası', 'error');
+                this.showToast('<?php echo __('connection_error'); ?>', 'error');
             }
         }
     };

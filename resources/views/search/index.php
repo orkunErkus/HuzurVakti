@@ -1,3 +1,4 @@
+<?php $bottomNavActive = 'search'; ?>
 <div class="min-h-screen bg-gray-50" x-data="searchApp()" x-init="init()">
     <!-- Search Header -->
     <div class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30">
@@ -7,8 +8,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
                 <input type="text" x-model="searchQuery" @input.debounce.300ms="performSearch()"
-                    placeholder="Kur'an, hadis, dua ara..."
-                    class="w-full bg-gray-100 text-gray-800 rounded-xl pl-10 pr-10 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500 placeholder-gray-400" autofocus>
+                    placeholder="<?php echo __('search.placeholder'); ?>"
+                    class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl pl-10 pr-10 py-3 text-sm border-0 focus:ring-2 focus:ring-emerald-500 placeholder-gray-400 dark:placeholder-gray-500" autofocus>
                 <button x-show="searchQuery.length > 0" @click="searchQuery = ''; results = []"
                     class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,7 +26,7 @@
             <template x-for="tab in tabs" :key="tab.key">
                 <button @click="activeTab = tab.key; performSearch()"
                     class="flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all"
-                    :class="activeTab === tab.key ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-gray-600 border border-gray-200'">
+                    :class="activeTab === tab.key ? 'bg-emerald-600 text-white shadow-md' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600'">
                     <span x-text="tab.label"></span>
                     <span x-show="tab.count > 0" class="ml-1 text-xs" x-text="`(${tab.count})`"></span>
                 </button>
@@ -35,7 +36,7 @@
         <!-- Results Summary -->
         <div x-show="results.length > 0" class="mb-4">
             <p class="text-sm text-gray-500">
-                <span x-text="totalResults"></span> sonuç bulundu
+                <span x-text="totalResults"></span> <?php echo __('search.results_found'); ?>
                 <span x-show="searchQuery" class="font-semibold text-emerald-600" x-text="`'${searchQuery}'`"></span>
             </p>
         </div>
@@ -88,8 +89,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
             </div>
-            <h3 class="font-bold text-gray-800 mb-2">Sonuç Bulunamadı</h3>
-            <p class="text-gray-500 text-sm">'<span x-text="searchQuery"></span>' için sonuç bulunamadı</p>
+            <h3 class="font-bold text-gray-800 mb-2"><?php echo __('search.no_results'); ?></h3>
+            <p class="text-gray-500 text-sm"><span x-text="searchQuery"></span> <?php echo __('search.no_results_found'); ?></p>
         </div>
 
         <!-- Initial State -->
@@ -99,12 +100,12 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
             </div>
-            <h3 class="font-bold text-gray-800 mb-2">Arama Yapın</h3>
-            <p class="text-gray-500 text-sm">Kur'an, hadis, dua veya esma adı yazın</p>
+            <h3 class="font-bold text-gray-800 mb-2"><?php echo __('search.title'); ?></h3>
+            <p class="text-gray-500 text-sm"><?php echo __('search.placeholder_initial'); ?></p>
             <div class="mt-6 flex flex-wrap justify-center gap-2">
-                <button @click="searchQuery = 'Fatiha'; performSearch()" class="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-xs text-gray-600 hover:bg-emerald-50 transition-colors">Fatiha Suresi</button>
-                <button @click="searchQuery = 'Rahman'; performSearch()" class="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-xs text-gray-600 hover:bg-emerald-50 transition-colors">Rahman</button>
-                <button @click="searchQuery = 'Sabır'; performSearch()" class="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-xs text-gray-600 hover:bg-emerald-50 transition-colors">Sabır</button>
+                <button @click="searchQuery = '<?php echo __('search.suggestion_quran'); ?>'; performSearch()" class="px-3 py-1.5 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-full text-xs text-gray-600 dark:text-gray-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors"><?php echo __('search.suggestion_quran'); ?></button>
+                <button @click="searchQuery = '<?php echo __('search.suggestion_allah'); ?>'; performSearch()" class="px-3 py-1.5 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-full text-xs text-gray-600 dark:text-gray-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors"><?php echo __('search.suggestion_allah'); ?></button>
+                <button @click="searchQuery = '<?php echo __('search.suggestion_patience'); ?>'; performSearch()" class="px-3 py-1.5 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-full text-xs text-gray-600 dark:text-gray-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors"><?php echo __('search.suggestion_patience'); ?></button>
             </div>
         </div>
     </div>
@@ -119,11 +120,11 @@ function searchApp() {
         results: [],
         totalResults: <?php echo e($totalResults ?? 0); ?>,
         tabs: [
-            { key: 'all', label: 'Tümü', count: 0 },
-            { key: 'quran', label: 'Kur\'an', count: 0 },
-            { key: 'hadith', label: 'Hadis', count: 0 },
-            { key: 'dua', label: 'Dua', count: 0 },
-            { key: 'esma', label: 'Esma', count: 0 }
+            { key: 'all', label: <?php echo json_encode(__('search.tab_all')); ?>, count: 0 },
+            { key: 'quran', label: <?php echo json_encode(__('search.tab_quran')); ?>, count: 0 },
+            { key: 'hadith', label: <?php echo json_encode(__('search.tab_hadith')); ?>, count: 0 },
+            { key: 'dua', label: <?php echo json_encode(__('search.tab_dua')); ?>, count: 0 },
+            { key: 'esma', label: <?php echo json_encode(__('search.tab_esma')); ?>, count: 0 }
         ],
         init() {
             if (this.searchQuery) {
@@ -171,11 +172,11 @@ function searchApp() {
         },
         getTypeLabel(type) {
             const labels = {
-                quran: 'Kur\'an',
-                hadith: 'Hadis',
-                dua: 'Dua',
-                esma: 'Esma',
-                all: 'Tümü'
+                quran: <?php echo json_encode(__('search.type_quran')); ?>,
+                hadith: <?php echo json_encode(__('search.type_hadith')); ?>,
+                dua: <?php echo json_encode(__('search.type_dua')); ?>,
+                esma: <?php echo json_encode(__('search.type_esma')); ?>,
+                all: <?php echo json_encode(__('search.type_all')); ?>
             };
             return labels[type] || type;
         },

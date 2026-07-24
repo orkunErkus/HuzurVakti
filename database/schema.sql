@@ -15,11 +15,12 @@ CREATE TABLE IF NOT EXISTS `users` (
     `full_name` VARCHAR(150) NOT NULL,
     `email` VARCHAR(150) NOT NULL,
     `phone` VARCHAR(20) DEFAULT NULL,
+    `avatar` VARCHAR(500) DEFAULT NULL,
     `password` VARCHAR(255) NOT NULL,
     `role` ENUM('user','admin','super_admin') NOT NULL DEFAULT 'user',
     `status` ENUM('active','inactive','banned') NOT NULL DEFAULT 'active',
     `language` VARCHAR(10) NOT NULL DEFAULT 'tr',
-    `theme` VARCHAR(20) NOT NULL DEFAULT 'light',
+    `theme` VARCHAR(20) NOT NULL DEFAULT 'system',
     `notification_enabled` TINYINT(1) NOT NULL DEFAULT 1,
     `email_verified_at` DATETIME DEFAULT NULL,
     `last_login` DATETIME DEFAULT NULL,
@@ -50,9 +51,11 @@ CREATE TABLE IF NOT EXISTS `user_settings` (
     `notification_daily_verse` TINYINT(1) NOT NULL DEFAULT 1,
     `notification_daily_hadith` TINYINT(1) NOT NULL DEFAULT 1,
     `notification_khatim` TINYINT(1) NOT NULL DEFAULT 1,
+    `reminder_minutes` TINYINT UNSIGNED NOT NULL DEFAULT 10,
     `adhan_sound` VARCHAR(50) NOT NULL DEFAULT 'classic',
     `adhan_volume` TINYINT UNSIGNED NOT NULL DEFAULT 80,
     `vibration` TINYINT(1) NOT NULL DEFAULT 1,
+    `friday_mute_enabled` TINYINT(1) NOT NULL DEFAULT 0,
     `auto_location` TINYINT(1) NOT NULL DEFAULT 1,
     `calculation_method` VARCHAR(30) NOT NULL DEFAULT 'diyanet',
     `city` VARCHAR(100) DEFAULT NULL,
@@ -463,6 +466,7 @@ CREATE TABLE IF NOT EXISTS `rate_limits` (
 CREATE TABLE IF NOT EXISTS `feedback` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `user_id` BIGINT UNSIGNED DEFAULT NULL,
+    `category` ENUM('yapi_kur','istek','oneri','sikayet') NOT NULL DEFAULT 'oneri',
     `subject` VARCHAR(200) NOT NULL,
     `description` TEXT NOT NULL,
     `screenshot_url` VARCHAR(500) DEFAULT NULL,
@@ -474,6 +478,7 @@ CREATE TABLE IF NOT EXISTS `feedback` (
     PRIMARY KEY (`id`),
     INDEX `idx_feedback_user` (`user_id`),
     INDEX `idx_feedback_status` (`status`),
+    INDEX `idx_feedback_category` (`category`),
     CONSTRAINT `fk_feedback_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

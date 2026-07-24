@@ -39,6 +39,7 @@ $router->group('/api/v1', function ($router) {
     $router->put('/profile', [ProfileApiController::class, 'update'], [AuthMiddleware::class]);
     $router->put('/settings', [ProfileApiController::class, 'updateSettings'], [AuthMiddleware::class]);
     $router->put('/theme', [ProfileApiController::class, 'updateTheme'], [AuthMiddleware::class]);
+    $router->post('/profile/location', [ProfileApiController::class, 'saveLocation'], [AuthMiddleware::class]);
 
     // Prayer
     $router->get('/prayer/today', [PrayerApiController::class, 'today']);
@@ -64,15 +65,15 @@ $router->group('/api/v1', function ($router) {
 
     // Hadith
     $router->get('/hadiths', [HadithApiController::class, 'index']);
-    $router->get('/hadith/{id}', [HadithApiController::class, 'detail']);
-    $router->get('/hadith/category/{category}', [HadithApiController::class, 'byCategory']);
     $router->get('/hadith/random', [HadithApiController::class, 'random']);
+    $router->get('/hadith/category/{category}', [HadithApiController::class, 'byCategory']);
+    $router->get('/hadith/{id}', [HadithApiController::class, 'detail']);
 
     // Dua
     $router->get('/duas', [DuaApiController::class, 'index']);
-    $router->get('/dua/{id}', [DuaApiController::class, 'detail']);
-    $router->get('/dua/category/{category}', [DuaApiController::class, 'byCategory']);
     $router->get('/dua/random', [DuaApiController::class, 'random']);
+    $router->get('/dua/category/{category}', [DuaApiController::class, 'byCategory']);
+    $router->get('/dua/{id}', [DuaApiController::class, 'detail']);
 
     // Esma
     $router->get('/esma', [EsmaApiController::class, 'index']);

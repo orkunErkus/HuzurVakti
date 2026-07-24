@@ -9,28 +9,28 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
             </div>
-            <h3 class="font-poppins font-bold text-lg text-primary">Huzur Vakti</h3>
-            <p class="text-sm text-gray-500 mt-1 max-w-xs">Namaz vakitleri, Kur'an-ı Kerim, dualar ve günlük ilham ile hayatınıza huzur katın.</p>
+            <h3 class="font-poppins font-bold text-lg text-primary"><?php echo __('app_name'); ?></h3>
+            <p class="text-sm text-gray-500 mt-1 max-w-xs"><?php echo __('app_tagline'); ?></p>
         </div>
 
         <!-- Quick Links -->
         <div class="grid grid-cols-2 gap-4 mb-6">
             <div>
-                <h4 class="font-semibold text-sm text-gray-700 mb-3">Keşfet</h4>
+                <h4 class="font-semibold text-sm text-gray-700 mb-3"><?php echo __('explore'); ?></h4>
                 <ul class="space-y-2">
-                    <li><a href="/namaz" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Namaz Vakitleri</a></li>
-                    <li><a href="/kuran" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Kur'an-ı Kerim</a></li>
-                    <li><a href="/dualar" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Dualar</a></li>
-                    <li><a href="/hadis" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Hadisler</a></li>
+                    <li><a href="/namaz" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('prayer_times'); ?></a></li>
+                    <li><a href="/kuran" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('quran'); ?></a></li>
+                    <li><a href="/dualar" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('duas'); ?></a></li>
+                    <li><a href="/hadis" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('hadiths'); ?></a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold text-sm text-gray-700 mb-3">Uygulama</h4>
+                <h4 class="font-semibold text-sm text-gray-700 mb-3"><?php echo __('app'); ?></h4>
                 <ul class="space-y-2">
-                    <li><a href="/profil" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Profilim</a></li>
-                    <li><a href="/ayarlar" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Ayarlar</a></li>
-                    <li><a href="/bildirimler" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">Bildirimler</a></li>
-                    <li><a href="/iletisim" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200">İletişim</a></li>
+                    <li><a href="/profil" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('profile'); ?></a></li>
+                    <li><a href="/ayarlar" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('settings'); ?></a></li>
+                    <li><a href="/bildirimler" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('notifications'); ?></a></li>
+                    <li><a href="/iletisim" class="text-sm text-gray-500 hover:text-primary transition-colors duration-200"><?php echo __('contact'); ?></a></li>
                 </ul>
             </div>
         </div>
@@ -38,9 +38,9 @@
         <!-- Divider -->
         <div class="border-t border-gray-100 pt-4">
             <div class="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
-                <p class="text-xs text-gray-400">&copy; <?php echo date('Y'); ?> Huzur Vakti. Tüm hakları saklıdır.</p>
+                <p class="text-xs text-gray-400">&copy; <?php echo date('Y'); ?> Huzur Vakti. <?php echo __('all_rights_reserved'); ?></p>
                 <div class="flex items-center space-x-1 text-xs text-gray-400">
-                    <span>Yapımcı:</span>
+                    <span><?php echo __('developer'); ?>:</span>
                     <a href="#" class="text-secondary hover:text-secondary-dark transition-colors duration-200 font-medium">Huzur Vakti Ekibi</a>
                 </div>
             </div>

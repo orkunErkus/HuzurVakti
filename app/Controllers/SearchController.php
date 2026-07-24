@@ -44,15 +44,17 @@ class SearchController extends Controller
             );
 
             $results['dua'] = $db->fetchAll(
-                "SELECT * FROM duas
-                 WHERE (translation LIKE ? OR title LIKE ? OR category LIKE ?) AND status = 'active'
+                "SELECT id, title, translation as content, category, source, 'dua' as type
+                 FROM duas
+                 WHERE (title LIKE ? OR translation LIKE ?) AND status = 'active'
                  ORDER BY id DESC
                  LIMIT 20",
-                [$likeQuery, $likeQuery, $likeQuery]
+                [$likeQuery, $likeQuery]
             );
 
             $results['esma'] = $db->fetchAll(
-                "SELECT * FROM esmaul_husna
+                "SELECT id, pronunciation as title, turkish_meaning as content, arabic, 'esma' as type
+                 FROM esmaul_husna
                  WHERE pronunciation LIKE ? OR turkish_meaning LIKE ? OR arabic LIKE ?
                  ORDER BY number ASC
                  LIMIT 20",

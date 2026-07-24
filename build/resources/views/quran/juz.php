@@ -114,7 +114,7 @@
 
     function quranJuz(config) {
         return {
-            fontSize: 22,
+            fontSize: parseInt(localStorage.getItem('font_size')) || 22,
             theme: localStorage.getItem('quranTheme') || 'light',
             showTranslit: true,
             readVerses: new Set(Object.keys(config.readVerses).map(k => config.readVerses[k])),

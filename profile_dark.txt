@@ -1,0 +1,58 @@
+Line 11: <div class="min-h-screen bg-gray-50 dark:bg-gray-900 pb-20" x-data="profileApp()">
+Line 49: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 50: <div class="w-11 h-11 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 51: <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 56: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Profil Bilgileri</h3>
+Line 57: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Ad, e-posta, telefon</p>
+Line 66: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 67: <div class="w-11 h-11 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 68: <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 73: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Bildirimler</h3>
+Line 74: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Bildirim tercihleri</p>
+Line 82: <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
+Line 83: <div class="w-11 h-11 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 84: <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 89: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Tema</h3>
+Line 90: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
+Line 107: <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
+Line 108: <div class="w-11 h-11 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 109: <svg class="w-5 h-5 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 114: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Dil</h3>
+Line 115: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
+Line 125: <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
+Line 126: <div class="w-11 h-11 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 127: <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 132: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Yazı Boyutu</h3>
+Line 133: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
+Line 144: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 145: <div class="w-11 h-11 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 146: <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 152: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Konum Ayarları</h3>
+Line 153: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Şehir ve ilçe seçimi</p>
+Line 162: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 163: <div class="w-11 h-11 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 164: <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 169: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Hesap Güvenliği</h3>
+Line 170: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Şifre ve güvenlik ayarları</p>
+Line 179: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 180: <div class="w-11 h-11 bg-teal-100 dark:bg-teal-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 181: <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 186: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Gizlilik</h3>
+Line 187: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Gizlilik tercihleri</p>
+Line 196: class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+Line 197: <div class="w-11 h-11 bg-gray-100 dark:bg-gray-700 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 198: <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 203: <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Hakkında</h3>
+Line 204: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Uygulama hakkında</p>
+Line 214: class="w-full bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-red-100 dark:border-red-900/30 p-4 flex items-center gap-4 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+Line 216: <div class="w-11 h-11 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+Line 217: <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 222: <h3 class="font-semibold text-red-600 dark:text-red-400 text-sm">Çıkış Yap</h3>
+Line 223: <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Hesabınızdan çıkış yapın</p>
+Line 231: <p class="text-gray-400 dark:text-gray-500 text-xs">Huzur Vakti v1.0.0</p>
+Line 243: <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-6 relative z-10">
+Line 245: <div class="w-14 h-14 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+Line 246: <svg class="w-7 h-7 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+Line 250: <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">Çıkış Yap</h3>
+Line 251: <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Hesabınızdan çıkış yapmak istediğinize emin misiniz?</p>
+Line 255: class="flex-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-xl font-semibold text-sm hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"

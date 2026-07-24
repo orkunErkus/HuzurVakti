@@ -28,12 +28,12 @@ $hideNav = true;
                         </span>
                     </div>
                 <?php endif; ?>
-                <button class="absolute bottom-0 right-0 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-lg">
+                <a href="/profil/duzenle" class="absolute bottom-0 right-0 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-lg">
                     <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
-                </button>
+                </a>
             </div>
             <h1 class="text-xl font-bold"><?php echo e($user['full_name'] ?? 'Kullanıcı'); ?></h1>
             <p class="text-emerald-100 text-sm mt-1"><?php echo e($user['email'] ?? ''); ?></p>
@@ -54,8 +54,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Profil Bilgileri</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Ad, e-posta, telefon</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('profile_info'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('full_name'); ?>, <?php echo __('email'); ?>, <?php echo __('phone'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -71,8 +71,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Bildirimler</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Bildirim tercihleri</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('notifications'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('prayer_notification_desc'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -80,64 +80,120 @@ $hideNav = true;
             </a>
 
             <!-- Tema -->
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
-                <div class="w-11 h-11 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                    </svg>
+            <div x-data="{ open: false }" class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 relative">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('theme'); ?></h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5" x-text="themeLabel"></p>
+                    </div>
+                    <button @click="open = !open" class="relative">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
                 </div>
-                <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Tema</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
-                        <?php echo e(($settings['theme'] ?? 'light') == 'dark' ? 'Karanlık' : 'Açık'); ?>
-                    </p>
+                <div x-show="open" @click.outside="open = false" x-transition
+                     class="absolute left-4 right-4 top-full mt-1 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600 z-20 overflow-hidden">
+                    <button @click="setTheme('light'); open = false" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                            :class="themeMode === 'light' ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''">
+                        <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <span class="text-sm font-medium text-gray-800 dark:text-white"><?php echo __('light'); ?></span>
+                        <svg x-show="themeMode === 'light'" class="w-4 h-4 text-emerald-600 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </button>
+                    <button @click="setTheme('dark'); open = false" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                            :class="themeMode === 'dark' ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <span class="text-sm font-medium text-gray-800 dark:text-white"><?php echo __('dark'); ?></span>
+                        <svg x-show="themeMode === 'dark'" class="w-4 h-4 text-emerald-600 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </button>
+                    <button @click="setTheme('system'); open = false" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                            :class="themeMode === 'system' ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span class="text-sm font-medium text-gray-800 dark:text-white"><?php echo __('system'); ?></span>
+                        <svg x-show="themeMode === 'system'" class="w-4 h-4 text-emerald-600 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </button>
                 </div>
-                <button
-                    @click="toggleTheme()"
-                    class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
-                    :class="isDark ? 'bg-emerald-600' : 'bg-gray-300'"
-                >
-                    <span
-                        class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"
-                        :class="isDark ? 'translate-x-6' : 'translate-x-1'"
-                    ></span>
-                </button>
             </div>
 
             <!-- Dil -->
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
-                <div class="w-11 h-11 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-                    </svg>
+            <div x-data="{ open: false, savingLang: false }" class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 relative">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('language'); ?></h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5" x-text="currentLangName"></p>
+                    </div>
+                    <button @click="open = !open" class="relative">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
                 </div>
-                <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Dil</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
-                        <?php echo e($settings['language'] ?? 'Türkçe'); ?>
-                    </p>
+                <div x-show="open" @click.outside="open = false" x-transition
+                     class="absolute left-4 right-4 top-full mt-1 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600 z-20 overflow-hidden">
+                    <template x-for="lang in languages" :key="lang.code">
+                        <button @click="changeLang(lang.code); open = false"
+                                class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                :class="currentLang === lang.code ? 'bg-emerald-50 dark:bg-emerald-900/20' : ''">
+                            <span class="text-xl" x-text="lang.flag"></span>
+                            <span class="text-sm font-medium text-gray-800 dark:text-white" x-text="lang.name"></span>
+                            <svg x-show="currentLang === lang.code" class="w-4 h-4 text-emerald-600 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+                    </template>
                 </div>
-                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
             </div>
 
             <!-- Yazı Boyutu -->
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex items-center gap-4">
-                <div class="w-11 h-11 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
-                    </svg>
+            <div x-data="{ open: false }" class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 relative">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('font_size'); ?></h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5" x-text="fontSizeLabel"></p>
+                    </div>
+                    <button @click="open = !open" class="relative">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
                 </div>
-                <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Yazı Boyutu</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
-                        <?php echo e($settings['font_size'] ?? 'Orta'); ?>
-                    </p>
+                <div x-show="open" @click.outside="open = false" x-transition
+                     class="absolute left-4 right-4 top-full mt-1 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600 z-20 overflow-hidden p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs text-gray-500 dark:text-gray-400">A</span>
+                        <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400" x-text="fontSizeLabel"></span>
+                        <span class="text-lg text-gray-500 dark:text-gray-400 font-bold">A</span>
+                    </div>
+                    <input
+                        type="range"
+                        min="12"
+                        max="24"
+                        step="2"
+                        :value="fontSize"
+                        @input="setFontSize(parseInt($event.target.value))"
+                        class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                    />
+                    <div class="mt-3 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                        <p class="text-gray-800 dark:text-white text-center" :style="'font-size:' + fontSize + 'px'">
+                            Bismillahirrahmanirrahim
+                        </p>
+                    </div>
                 </div>
-                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
             </div>
 
             <!-- Konum Ayarları -->
@@ -150,8 +206,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Konum Ayarları</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Şehir ve ilçe seçimi</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('location_settings'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('city'); ?>, <?php echo __('district'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -167,8 +223,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Hesap Güvenliği</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Şifre ve güvenlik ayarları</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('account_security'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('current_password'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -184,8 +240,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Gizlilik</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Gizlilik tercihleri</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('privacy'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('privacy_settings'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -201,8 +257,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm">Hakkında</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Uygulama hakkında</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white text-sm"><?php echo __('about'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('about_app'); ?></p>
                 </div>
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -220,8 +276,8 @@ $hideNav = true;
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0 text-left">
-                    <h3 class="font-semibold text-red-600 dark:text-red-400 text-sm">Çıkış Yap</h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">Hesabınızdan çıkış yapın</p>
+                    <h3 class="font-semibold text-red-600 dark:text-red-400 text-sm"><?php echo __('logout'); ?></h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5"><?php echo __('logout_confirm'); ?></p>
                 </div>
             </button>
 
@@ -229,7 +285,7 @@ $hideNav = true;
 
         <!-- App Version -->
         <div class="text-center mt-8 mb-4">
-            <p class="text-gray-400 dark:text-gray-500 text-xs">Huzur Vakti v1.0.0</p>
+            <p class="text-gray-400 dark:text-gray-500 text-xs"><?php echo __('app_name'); ?> v1.0.0</p>
         </div>
     </div>
 
@@ -248,20 +304,20 @@ $hideNav = true;
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                     </svg>
                 </div>
-                <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">Çıkış Yap</h3>
-                <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Hesabınızdan çıkış yapmak istediğinize emin misiniz?</p>
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2"><?php echo __('logout'); ?></h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-6"><?php echo __('logout_confirm'); ?></p>
                 <div class="flex gap-3">
                     <button
                         @click="showLogoutModal = false"
                         class="flex-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-xl font-semibold text-sm hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                     >
-                        İptal
+                        <?php echo __('cancel'); ?>
                     </button>
                     <a
                         href="/cikis"
                         class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold text-sm transition-colors text-center"
                     >
-                        Çıkış Yap
+                        <?php echo __('logout'); ?>
                     </a>
                 </div>
             </div>
@@ -271,14 +327,76 @@ $hideNav = true;
 </div>
 
 <script>
-function profileApp() {
-    return {
-        isDark: document.documentElement.classList.contains('dark'),
-        showLogoutModal: false,
-        toggleTheme() {
-            this.isDark = !this.isDark;
-            document.documentElement.classList.toggle('dark');
+        function profileApp() {
+            return {
+                languages: [
+                    { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
+                    { code: 'en', name: 'English', flag: '🇬🇧' },
+                    { code: 'ar', name: 'العربية', flag: '🇸🇦' }
+                ],
+                currentLang: <?php echo json_encode($settings['language'] ?? 'tr'); ?>,
+                themeMode: localStorage.getItem('theme_mode') || 'system',
+                get currentLangName() {
+                    var lang = this.languages.find(l => l.code === this.currentLang);
+                    return lang ? lang.name : 'Türkçe';
+                },
+                changeLang(code) {
+                    this.currentLang = code;
+                    fetch('/api/v1/profile', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ language: code })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        }
+                    })
+                    .catch(() => {
+                        alert('Error');
+                    });
+                },
+                get isDark() {
+                    return document.documentElement.classList.contains('dark');
+                },
+                get themeLabel() {
+                    var mode = this.themeMode;
+                    if (mode === 'dark') return <?php echo json_encode(__('dark')); ?>;
+                    if (mode === 'light') return <?php echo json_encode(__('light')); ?>;
+                    return <?php echo json_encode(__('system')); ?>;
+                },
+                setTheme(mode) {
+                    this.themeMode = mode;
+                    localStorage.setItem('theme_mode', mode);
+                    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+                    document.documentElement.classList.toggle('dark', isDark);
+                    fetch('/api/v1/theme', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ theme: mode })
+                    });
+                },
+                showLogoutModal: false,
+                fontSize: parseInt(localStorage.getItem('font_size')) || <?php echo (int)($settings['font_size'] ?? 16); ?>,
+                get fontSizeLabel() {
+                    var s = this.fontSize;
+                    if (s <= 14) return <?php echo json_encode(__('small')); ?>;
+                    if (s <= 18) return <?php echo json_encode(__('medium')); ?>;
+                    if (s <= 22) return <?php echo json_encode(__('large')); ?>;
+                    return <?php echo json_encode(__('extra_large')); ?>;
+                },
+                setFontSize(size) {
+                    this.fontSize = size;
+                    localStorage.setItem('font_size', size);
+                    document.documentElement.style.fontSize = size + 'px';
+                    fetch('/api/v1/settings', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ font_size: size })
+                    });
+                },
+            };
         }
-    };
-}
-</script>
+    </script>
